@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Контакты — {{ site_name }}{% endblock %}
+{% block description %}Свяжитесь с нами: телефон, почта, Telegram. Или напишите через форму — ответим в течение рабочего дня.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Контакты</p>
+    <h1>Давайте поговорим спокойно</h1>
+    <p class="lead">Расскажите, что не двигается, — предложим формат и время.
+      Отвечаем в течение рабочего дня, без давления и продаж «в лоб».</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container grid grid-2 contacts-grid">
+    <div class="stack">
+      <div class="card contact-card" data-reveal>
+        <h3>Телефон</h3>
+        <a href="tel:{{ company.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ company.phone }}</a>
+        <p class="meta">{{ company.hours }}</p>
+      </div>
+      <div class="card contact-card" data-reveal>
+        <h3>Почта</h3>
+        <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+        <p class="meta">Подходит для подробных писем и документов</p>
+      </div>
+      <div class="card contact-card" data-reveal>
+        <h3>Telegram</h3>
+        <a href="https://t.me/{{ company.telegram | replace('@', '') }}" rel="noopener">{{ company.telegram }}</a>
+        <p class="meta">Быстрые вопросы и согласование времени</p>
+      </div>
+      <div class="card contact-card" data-reveal>
+        <h3>Где работаем</h3>
+        <p>{{ company.city }} и область</p>
+        <p class="meta">Выезд в другие города — по договорённости</p>
+      </div>
+    </div>
+
+    <div class="card form-card" data-reveal>
+      <h2>Написать через форму</h2>
+      <p class="meta">Чем подробнее опишете ситуацию, тем точнее ответ.</p>
+
+      <form method="post" action="{{ url_for('contacts') }}" class="form" novalidate>
+        <label class="field">
+          <span>Как к вам обращаться</span>
+          <input type="text" name="name" value="{{ form.name }}" required
+                 minlength="2" placeholder="Например, Мария">
+        </label>
+
+        <label class="field">
+          <span>Email для ответа</span>
+          <input type="email" name="email" value="{{ form.email }}" required
+                 placeholder="you@example.com">
+        </label>
+
+        <label class="field">
+          <span>Что не получается начать</span>
+          <textarea name="message" rows="5" required minlength="10"
+                    placeholder="Коротко о задаче и о том, что мешает">{{ form.message }}</textarea>
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit">Отправить сообщение</button>
+        <p class="form-note">Отправляя форму, вы соглашаетесь на обработку данных
+          для ответа на обращение. Спама не будет.</p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

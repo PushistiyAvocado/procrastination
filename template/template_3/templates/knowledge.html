@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}База знаний о прокрастинации — {{ site_name }}{% endblock %}
+{% block description %}Что такое прокрастинация, почему мозг выбирает ленту вместо дела и какие практики помогают начать.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">База знаний</p>
+    <h1>Спокойно разбираемся, что такое прокрастинация</h1>
+    <p class="lead">Без ярлыков и «просто соберись». Короткие статьи о механизмах,
+      практике и о том, когда стоит позвать человека рядом.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="filters" role="group" aria-label="Фильтр по категориям">
+      <a class="chip {{ 'is-active' if not active_category else '' }}"
+         href="{{ url_for('knowledge') }}">Все</a>
+      {% for category in categories %}
+        <a class="chip {{ 'is-active' if active_category == category else '' }}"
+           href="{{ url_for('knowledge', category=category) }}">{{ category }}</a>
+      {% endfor %}
+    </div>
+
+    {% if articles %}
+      <div class="grid grid-2">
+        {% for item in articles %}
+          <a class="card article-card" href="{{ url_for('article', slug=item['slug']) }}" data-reveal>
+            <span class="chip chip-static">{{ item['category'] }}</span>
+            <h2>{{ item['title'] }}</h2>
+            <p>{{ item['excerpt'] }}</p>
+            <span class="meta">{{ item['reading_minutes'] }} мин чтения</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">В этой категории пока нет статей — выберите другую.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta" data-reveal>
+      <h2>Читать полезно. Начать — ещё полезнее</h2>
+      <p>Если статья описала ваш случай, можно не тянуть: оставьте заявку,
+        и мы обсудим, какой формат поддержки подойдёт.</p>
+      <a class="btn btn-primary"
+         href="{{ url_for('account') if g.user else url_for('register') }}">Оставить заявку</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

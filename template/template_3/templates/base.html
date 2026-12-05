@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }} — {{ site_tagline }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Выездной помощник, который приезжает и помогает начать дело, а не откладывать его на потом.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="{{ url_for('index') }}">
+        <span class="logo-mark" aria-hidden="true">◦</span>
+        <span class="logo-text">{{ site_name }}</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Открыть меню"
+              aria-expanded="false" aria-controls="main-nav" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="main-nav" data-nav>
+        <a href="{{ url_for('index') }}"
+           class="{{ 'is-active' if request.endpoint == 'index' else '' }}">Главная</a>
+        <a href="{{ url_for('knowledge') }}"
+           class="{{ 'is-active' if request.endpoint in ['knowledge', 'article'] else '' }}">База знаний</a>
+        <a href="{{ url_for('contacts') }}"
+           class="{{ 'is-active' if request.endpoint == 'contacts' else '' }}">Контакты</a>
+
+        {% if g.user %}
+          <a href="{{ url_for('account') }}"
+             class="nav-account {{ 'is-active' if request.endpoint == 'account' else '' }}">
+            Кабинет · {{ g.user['name'].split(' ')[0] }}
+          </a>
+          <form class="nav-form" method="post" action="{{ url_for('logout') }}">
+            <button class="btn btn-ghost btn-sm" type="submit">Выйти</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Вход</a>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('register') }}">Создать аккаунт</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container flash-wrap">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <p class="footer-brand">{{ site_name }}</p>
+        <p class="footer-note">{{ site_tagline }}. {{ company.city }}, {{ company.hours }}.</p>
+      </div>
+      <nav class="footer-links" aria-label="Ссылки в подвале">
+        <a href="{{ url_for('index') }}">Главная</a>
+        <a href="{{ url_for('knowledge') }}">База знаний</a>
+        <a href="{{ url_for('contacts') }}">Контакты</a>
+        <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+        <a href="tel:{{ company.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ company.phone }}</a>
+      </nav>
+      <p class="footer-copy">© {{ current_year }} {{ site_name }}. Сделано с заботой о тех, кто откладывает.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
