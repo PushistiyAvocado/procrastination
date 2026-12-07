@@ -1,0 +1,33 @@
+[OK  ] articles seeded (count=6)
+[OK  ] GET / (status=200)
+[OK  ] home has hero text
+[OK  ] GET /knowledge
+[OK  ] GET /knowledge/<slug>
+[OK  ] article renders title
+[OK  ] unknown article -> 404
+[OK  ] unknown page -> 404
+[OK  ] GET /contacts
+[OK  ] GET /static/css/style.css
+[OK  ] contact form validates
+[OK  ] validation message shown
+[OK  ] contact form saved
+[OK  ] success flash shown
+[OK  ] contact row in db (rows=1)
+[OK  ] account requires login (status=302)
+[OK  ] register rejects weak password
+[OK  ] password error shown
+[OK  ] register success
+[OK  ] cabinet opened
+[OK  ] duplicate email rejected
+[OK  ] duplicate message shown
+[OK  ] request created
+[OK  ] request flash shown
+[OK  ] bad request -> redirect
+[OK  ] only valid request stored (rows=1)
+[OK  ] logout redirects
+[OK  ] account closed after logout
+[OK  ] wrong password rejected
+[OK  ] login error message
+[OK  ] login success (status=302)
+[OK  ] cabinet available again
+32/32 checks passed

@@ -1,0 +1,16 @@
+tunnel: c0c755f8-a989-4d8b-bcb2-4fb3d00d6b5f
+credentials-file: 'C:\Users\Holiy\.cloudflared\c0c755f8-a989-4d8b-bcb2-4fb3d00d6b5f.json'
+
+ingress:
+  - hostname: procrastination.cc.cd
+    service: http://127.0.0.1:8002
+  - hostname: www.procrastination.cc.cd
+    service: http://127.0.0.1:8002
+  - hostname: site1.procrastination.cc.cd
+    service: http://127.0.0.1:8001
+  - hostname: site2.procrastination.cc.cd
+    service: http://127.0.0.1:8002
+  - hostname: site3.procrastination.cc.cd
+    service: http://127.0.0.1:8003
+  - service: http_status:404
+
