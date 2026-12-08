@@ -20,9 +20,9 @@
           {% for paragraph in section.paragraphs %}
             <p>{{ paragraph }}</p>
           {% endfor %}
-          {% if section.items %}
+          {% if section.bullets %}
             <ul class="check-list">
-              {% for item in section.items %}<li>{{ item }}</li>{% endfor %}
+              {% for item in section.bullets %}<li>{{ item }}</li>{% endfor %}
             </ul>
           {% endif %}
         </section>

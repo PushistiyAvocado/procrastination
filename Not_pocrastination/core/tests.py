@@ -78,6 +78,8 @@ class SitePageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.context['related_articles'])
+        self.assertContains(response, 'Сформулировать один видимый шаг')
+        self.assertNotContains(response, "('heading'")
         self.assertEqual(unknown_response.status_code, 404)
 
 
