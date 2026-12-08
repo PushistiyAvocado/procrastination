@@ -46,13 +46,14 @@ def home(request):
     featured_articles = [
         articles_by_slug[slug] for slug in FEATURED_ARTICLE_SLUGS
     ]
-    formats = [
+    homepage_formats = [
         {**item, 'url': reverse(item['url_name'])}
         for item in FORMAT_CARDS
+        if item['url_name'] != 'online_work'
     ]
     return render(request, 'index.html', {
         'featured_articles': featured_articles,
-        'formats': formats,
+        'homepage_formats': homepage_formats,
     })
 
 

@@ -10,15 +10,15 @@
     <div class="hero-copy" data-reveal>
       <p class="eyebrow">Пространство против прокрастинации</p>
       <h1>Хватит откладывать. Давайте начнём вместе.</h1>
-      <p class="hero-lead">Не нужно ждать идеального настроя. Здесь можно найти подходящий формат поддержки и двигаться к своим делам в собственном темпе.</p>
+      <p class="hero-lead">Помогаем приступить к тому, что уже давно хочется закончить — через совместную работу, поддержку куратора и понятные небольшие шаги.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="{% url 'online_work' %}">Узнать о совместной работе</a>
+        <a class="button button-primary" href="{% url 'online_work' %}">Начать вместе</a>
         <a class="text-link" href="{% url 'formats' %}">Выбрать формат <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <figure class="hero-photo" data-reveal>
       <img src="{% static 'images/home-workspace.jpg' %}" alt="Уютное рабочее место у окна">
-      <figcaption>Начать можно с небольшого шага</figcaption>
+      <figcaption>Хорошее начало тоже.</figcaption>
     </figure>
   </div>
 </section>
@@ -32,9 +32,27 @@
       <a class="text-link" href="{% url 'online_work' %}">Как устроена встреча <span aria-hidden="true">→</span></a>
     </div>
     <figure class="online-photo" data-reveal>
-      <img src="{% static 'images/online-work.jpg' %}" alt="Участник работает за ноутбуком в онлайн-комнате">
+      <img src="{% static 'images/online-work-support.png' %}" alt="Участница подключилась к онлайн-встрече и работает за ноутбуком">
       <figcaption>Своя задача, общий ритм и поддержка по запросу</figcaption>
     </figure>
+    <div class="online-steps" aria-label="Чем помогает совместная работа">
+      <article class="online-step">
+        <h3>Разобраться</h3>
+        <p>Понять, что нужно сделать.</p>
+      </article>
+      <article class="online-step">
+        <h3>Начать</h3>
+        <p>Найти первое посильное действие.</p>
+      </article>
+      <article class="online-step">
+        <h3>Получить помощь</h3>
+        <p>Обратиться к куратору.</p>
+      </article>
+      <article class="online-step">
+        <h3>Продвинуться</h3>
+        <p>Увидеть результат своих усилий.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -46,12 +64,12 @@
       <p>Можно начать с того, что сейчас кажется наиболее удобным. Условия и доступность форматов уточняются перед обращением.</p>
     </div>
     <div class="formats-grid">
-      {% for format in formats %}
-        <article class="format-card{% if forloop.first %} format-featured{% endif %}" data-reveal>
+      {% for format in homepage_formats %}
+        <article class="format-card" data-reveal>
           {% if format.image %}
             <img class="format-image" src="{% static format.image %}" alt="">
           {% endif %}
-          <p class="format-label">{% if forloop.first %}Вместе{% else %}Формат участия{% endif %}</p>
+          <p class="format-label">Формат участия</p>
           <h3>{{ format.title }}</h3>
           <p>{{ format.description }}</p>
           <a class="format-link" href="{{ format.url }}">Подробнее <span aria-hidden="true">→</span></a>
@@ -94,22 +112,22 @@
       <article class="principle-card" data-reveal>
         <img src="{% static 'images/icons/flower.png' %}" alt="" aria-hidden="true">
         <h3>Без давления</h3>
-        <p>Не стыдим и не обвиняем за то, что задача пока не началась.</p>
+        <p>Не заставляем, не стыдим и не требуем оправдываться за невыполненные планы.</p>
       </article>
       <article class="principle-card" data-reveal>
         <img src="{% static 'images/icons/checklist.png' %}" alt="" aria-hidden="true">
         <h3>Небольшими шагами</h3>
-        <p>Ищем действие, которое можно выполнить именно сейчас.</p>
+        <p>Не обязательно решить всё сразу. Иногда достаточно немного продвинуться.</p>
       </article>
       <article class="principle-card" data-reveal>
         <img src="{% static 'images/icons/sprout.png' %}" alt="" aria-hidden="true">
         <h3>Без гонки за продуктивностью</h3>
-        <p>Уважаем личный темп и не измеряем ценность человека списком дел.</p>
+        <p>Важны не соревнование и количество выполненных дел, а движение к собственным целям.</p>
       </article>
       <article class="principle-card" data-reveal>
         <img src="{% static 'images/icons/conversation.png' %}" alt="" aria-hidden="true">
         <h3>С уважением к человеку</h3>
-        <p>Поддерживаем самостоятельность и договариваемся о помощи вместе.</p>
+        <p>У каждого свои обстоятельства, возможности и темп.</p>
       </article>
     </div>
   </div>
