@@ -1,22 +1,87 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
 
+const navGroups = mainNav
+  ? [...mainNav.querySelectorAll(".nav-group")]
+  : [];
+
+const closeOtherNavGroups = (activeGroup) => {
+  navGroups.forEach((group) => {
+    if (group !== activeGroup) group.open = false;
+  });
+};
+
+const setMobileMenuOpen = (isOpen) => {
+  if (!menuToggle || !mainNav) return;
+
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.querySelector(".sr-only").textContent = isOpen
+    ? "Закрыть меню"
+    : "Открыть меню";
+  mainNav.classList.toggle("is-open", isOpen);
+  document.body.classList.toggle("menu-open", isOpen);
+};
+
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    mainNav.classList.toggle("is-open", !isOpen);
-    document.body.classList.toggle("menu-open", !isOpen);
+    setMobileMenuOpen(!isOpen);
   });
 
   mainNav.addEventListener("click", (event) => {
     if (event.target.closest("a")) {
-      menuToggle.setAttribute("aria-expanded", "false");
-      mainNav.classList.remove("is-open");
-      document.body.classList.remove("menu-open");
-      mainNav.querySelectorAll("details[open]").forEach((group) => {
+      setMobileMenuOpen(false);
+      navGroups.forEach((group) => {
         group.open = false;
       });
+    }
+  });
+
+  navGroups.forEach((group) => {
+    group.addEventListener("toggle", () => {
+      if (group.open) closeOtherNavGroups(group);
+    });
+  });
+
+  if (
+    window.matchMedia(
+      "(min-width: 761px) and (hover: hover) and (pointer: fine)"
+    ).matches
+  ) {
+    navGroups.forEach((group) => {
+      group.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        closeOtherNavGroups(group);
+        group.open = true;
+      });
+
+      group.addEventListener("pointerleave", (event) => {
+        if (
+          event.pointerType === "touch" ||
+          group.contains(document.activeElement)
+        ) {
+          return;
+        }
+        group.open = false;
+      });
+    });
+  }
+
+  mainNav.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+
+    const openGroup = navGroups.find((group) => group.open);
+    if (openGroup) {
+      event.preventDefault();
+      openGroup.open = false;
+      openGroup.querySelector("summary").focus();
+      return;
+    }
+
+    if (menuToggle.getAttribute("aria-expanded") === "true") {
+      event.preventDefault();
+      setMobileMenuOpen(false);
+      menuToggle.focus();
     }
   });
 }

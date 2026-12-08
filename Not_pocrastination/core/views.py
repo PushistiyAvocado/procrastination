@@ -33,6 +33,21 @@ FORMAT_CARDS = (
     },
 )
 
+HOMEPAGE_FORMAT_IMAGES = {
+    'individual_work': {
+        'image': 'images/home-workspace.jpg',
+        'image_alt': 'Рабочее место с ноутбуком и блокнотом',
+    },
+    'seminars': {
+        'image': 'images/online-work.jpg',
+        'image_alt': 'Участники онлайн-встречи на экране ноутбука',
+    },
+    'field_specialist': {
+        'image': 'images/individual-work.jpg',
+        'image_alt': 'Два человека обсуждают задачу за столом',
+    },
+}
+
 
 def _breadcrumbs(*items):
     return [
@@ -47,7 +62,11 @@ def home(request):
         articles_by_slug[slug] for slug in FEATURED_ARTICLE_SLUGS
     ]
     homepage_formats = [
-        {**item, 'url': reverse(item['url_name'])}
+        {
+            **item,
+            **HOMEPAGE_FORMAT_IMAGES.get(item['url_name'], {}),
+            'url': reverse(item['url_name']),
+        }
         for item in FORMAT_CARDS
         if item['url_name'] != 'online_work'
     ]

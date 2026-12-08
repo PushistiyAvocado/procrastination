@@ -176,7 +176,7 @@ h1 {
   margin-bottom: 24px;
   font-size: clamp(48px, 6vw, 82px);
   line-height: 0.98;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.025em;
 }
 
 h1 span {
@@ -188,13 +188,13 @@ h2 {
   margin-bottom: 0;
   font-size: clamp(36px, 4vw, 58px);
   line-height: 1.06;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.02em;
 }
 
 h3 {
   font-size: 22px;
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 
 .hero-lead {
@@ -1034,7 +1034,7 @@ h3 {
 .nav-dropdown {
   position: absolute;
   z-index: 30;
-  top: calc(100% + 18px);
+  top: calc(100% + 8px);
   left: -18px;
   display: grid;
   min-width: 230px;
@@ -1044,6 +1044,15 @@ h3 {
   border-radius: 14px;
   background: var(--white);
   box-shadow: var(--shadow);
+}
+
+.nav-dropdown::before {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  left: 0;
+  height: 8px;
+  content: "";
 }
 
 .nav-dropdown a {
@@ -1056,6 +1065,13 @@ h3 {
 .nav-dropdown a[aria-current] {
   background: var(--sand);
   font-weight: 800;
+}
+
+.main-nav a:focus-visible,
+.nav-group summary:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 4px;
 }
 
 .breadcrumbs {
@@ -1501,6 +1517,7 @@ h3 {
     background: transparent;
     box-shadow: none;
   }
+  .nav-dropdown::before { display: none; }
   .nav-dropdown a { padding: 12px; }
   .breadcrumbs { padding-block: 14px; }
   .page-hero { padding-block: 48px; }

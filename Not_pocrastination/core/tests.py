@@ -32,6 +32,17 @@ class SitePageTests(TestCase):
             [item['url_name'] for item in response.context['homepage_formats']],
             ['individual_work', 'seminars', 'field_specialist'],
         )
+        self.assertEqual(
+            {
+                item['url_name']: item['image']
+                for item in response.context['homepage_formats']
+            },
+            {
+                'individual_work': 'images/home-workspace.jpg',
+                'seminars': 'images/online-work.jpg',
+                'field_specialist': 'images/individual-work.jpg',
+            },
+        )
 
         self.assertContains(
             response,
@@ -58,7 +69,7 @@ class SitePageTests(TestCase):
             with self.subTest(online_point=label):
                 self.assertContains(response, f'<h3>{label}</h3>')
 
-        for icon in ('flower.png', 'checklist.png', 'sprout.png', 'conversation.png'):
+        for icon in ('calm.svg', 'steps.svg', 'steady-growth.svg', 'conversation.svg'):
             with self.subTest(icon=icon):
                 self.assertContains(response, f'images/icons/{icon}')
 
@@ -87,6 +98,16 @@ class SitePageTests(TestCase):
             'online_work',
             [item['url_name'] for item in formats_response.context['formats']],
         )
+        catalog_formats = {
+            item['url_name']: item.get('image')
+            for item in formats_response.context['formats']
+        }
+        self.assertEqual(
+            catalog_formats['individual_work'],
+            'images/individual-work.jpg',
+        )
+        self.assertIsNone(catalog_formats['seminars'])
+        self.assertIsNone(catalog_formats['field_specialist'])
         self.assertContains(formats_response, 'Совместная работа онлайн')
         self.assertContains(
             formats_response,

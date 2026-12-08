@@ -67,7 +67,7 @@
       {% for format in homepage_formats %}
         <article class="format-card" data-reveal>
           {% if format.image %}
-            <img class="format-image" src="{% static format.image %}" alt="">
+            <img class="format-image" src="{% static format.image %}" alt="{{ format.image_alt }}">
           {% endif %}
           <p class="format-label">Формат участия</p>
           <h3>{{ format.title }}</h3>
@@ -110,22 +110,22 @@
     </div>
     <div class="principles-grid">
       <article class="principle-card" data-reveal>
-        <img src="{% static 'images/icons/flower.png' %}" alt="" aria-hidden="true">
+        <img src="{% static 'images/icons/calm.svg' %}" alt="" aria-hidden="true">
         <h3>Без давления</h3>
         <p>Не заставляем, не стыдим и не требуем оправдываться за невыполненные планы.</p>
       </article>
       <article class="principle-card" data-reveal>
-        <img src="{% static 'images/icons/checklist.png' %}" alt="" aria-hidden="true">
+        <img src="{% static 'images/icons/steps.svg' %}" alt="" aria-hidden="true">
         <h3>Небольшими шагами</h3>
         <p>Не обязательно решить всё сразу. Иногда достаточно немного продвинуться.</p>
       </article>
       <article class="principle-card" data-reveal>
-        <img src="{% static 'images/icons/sprout.png' %}" alt="" aria-hidden="true">
+        <img src="{% static 'images/icons/steady-growth.svg' %}" alt="" aria-hidden="true">
         <h3>Без гонки за продуктивностью</h3>
         <p>Важны не соревнование и количество выполненных дел, а движение к собственным целям.</p>
       </article>
       <article class="principle-card" data-reveal>
-        <img src="{% static 'images/icons/conversation.png' %}" alt="" aria-hidden="true">
+        <img src="{% static 'images/icons/conversation.svg' %}" alt="" aria-hidden="true">
         <h3>С уважением к человеку</h3>
         <p>У каждого свои обстоятельства, возможности и темп.</p>
       </article>
