@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Блог — Нет прокрастинации{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <p class="eyebrow">Наблюдения и новости</p>
+    <h1>Блог</h1>
+    <p class="page-lead">Здесь будут новости проекта, авторские заметки и материалы, которые не относятся к систематизированной базе знаний.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="empty-state">
+      <p class="eyebrow">Публикаций пока нет</p>
+      <h2>Пока можно заглянуть в базу знаний.</h2>
+      <p>Мы не показываем вымышленные публикации или ссылки на неуказанные социальные сети.</p>
+      <a class="button button-primary" href="{% url 'knowledge' %}">Перейти к статьям</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

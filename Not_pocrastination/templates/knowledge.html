@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}База знаний — Нет прокрастинации{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <p class="eyebrow">Разбираться</p>
+    <h1>База знаний</h1>
+    <p class="page-lead">Практические материалы о прокрастинации, планировании, концентрации и привычках.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <form class="knowledge-filters" method="get" action="{% url 'knowledge' %}">
+      <label class="form-field" for="knowledge-query">
+        <span>Поиск по материалам</span>
+        <input id="knowledge-query" type="search" name="q" value="{{ query }}" placeholder="Например, концентрация">
+      </label>
+      <label class="form-field" for="knowledge-category">
+        <span>Категория</span>
+        <select id="knowledge-category" name="category">
+          <option value="">Все категории</option>
+          {% for category in categories %}
+            <option value="{{ category }}"{% if selected_category == category %} selected{% endif %}>{{ category }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="button button-primary" type="submit">Найти материалы</button>
+      {% if query or selected_category %}
+        <a class="text-link" href="{% url 'knowledge' %}">Сбросить фильтры</a>
+      {% endif %}
+    </form>
+
+    {% if invalid_category %}
+      <p class="notice" role="status">Такой категории нет. Выберите вариант из списка.</p>
+    {% endif %}
+    {% if articles %}
+      <div class="knowledge-list">
+        {% for article in articles %}
+          <article class="knowledge-card" data-reveal>
+            <div class="knowledge-meta">
+              <span>{{ article.category }}</span>
+              <span>{{ article.reading_label }}</span>
+            </div>
+            <h2><a href="{% url 'article_detail' article.slug %}">{{ article.title }}</a></h2>
+            <p>{{ article.excerpt }}</p>
+            <a class="format-link" href="{% url 'article_detail' article.slug %}">Читать материал <span aria-hidden="true">→</span></a>
+          </article>
+        {% endfor %}
+      </div>
+    {% elif not invalid_category %}
+      <div class="empty-state">
+        <h2>По этому запросу ничего не нашлось.</h2>
+        <p>Попробуйте изменить слова поиска или посмотреть все материалы.</p>
+        <a class="button button-secondary" href="{% url 'knowledge' %}">Показать все статьи</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

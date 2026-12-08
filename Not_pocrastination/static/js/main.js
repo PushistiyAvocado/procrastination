@@ -14,6 +14,9 @@ if (menuToggle && mainNav) {
       menuToggle.setAttribute("aria-expanded", "false");
       mainNav.classList.remove("is-open");
       document.body.classList.remove("menu-open");
+      mainNav.querySelectorAll("details[open]").forEach((group) => {
+        group.open = false;
+      });
     }
   });
 }
@@ -33,4 +36,77 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => observer.observe(item));
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
+}
+
+const timer = document.querySelector("[data-focus-timer]");
+const timerDisplay = document.querySelector("[data-timer-display]");
+const timerStatus = document.querySelector("[data-timer-status]");
+const timerStart = document.querySelector("[data-timer-start]");
+const timerReset = document.querySelector("[data-timer-reset]");
+const timerDuration = document.querySelector("#focus-duration");
+const taskInput = document.querySelector("#focus-task");
+
+if (timer && timerDisplay && timerStatus && timerStart && timerReset && timerDuration) {
+  let remainingSeconds = Number(timer.dataset.seconds);
+  let countdown = null;
+  let hasStarted = false;
+
+  const renderTime = () => {
+    const minutes = Math.floor(remainingSeconds / 60);
+    const seconds = remainingSeconds % 60;
+    timerDisplay.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  };
+
+  timerDuration.addEventListener("change", () => {
+    if (countdown || hasStarted) return;
+    remainingSeconds = Number(timerDuration.value) * 60;
+    renderTime();
+  });
+
+  timerStart.addEventListener("click", () => {
+    if (countdown) {
+      clearInterval(countdown);
+      countdown = null;
+      timerStart.textContent = "Продолжить";
+      timerStatus.textContent = "Таймер на паузе.";
+      return;
+    }
+
+    if (!hasStarted) {
+      remainingSeconds = Number(timerDuration.value) * 60;
+      hasStarted = true;
+    }
+    if (remainingSeconds <= 0) return;
+
+    timerStart.textContent = "Пауза";
+    const task = taskInput ? taskInput.value.trim() : "";
+    timerStatus.textContent = task
+      ? `Фокус-блок начался: ${task}`
+      : "Фокус-блок начался. Можно сосредоточиться на одном небольшом шаге.";
+
+    countdown = window.setInterval(() => {
+      remainingSeconds -= 1;
+      renderTime();
+      if (remainingSeconds <= 0) {
+        clearInterval(countdown);
+        countdown = null;
+        timerStart.textContent = "Интервал завершён";
+        timerStart.disabled = true;
+        timerStatus.textContent = "Время вышло. Можно сделать паузу или отметить, что получилось.";
+      }
+    }, 1000);
+  });
+
+  timerReset.addEventListener("click", () => {
+    if (countdown) clearInterval(countdown);
+    countdown = null;
+    hasStarted = false;
+    remainingSeconds = Number(timerDuration.value) * 60;
+    timerStart.disabled = false;
+    timerStart.textContent = "Начать";
+    timerStatus.textContent = "Можно начать, когда будете готовы.";
+    renderTime();
+  });
+
+  renderTime();
 }

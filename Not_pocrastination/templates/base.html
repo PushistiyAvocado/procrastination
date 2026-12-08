@@ -29,17 +29,63 @@
         <span></span>
       </button>
 
-      <nav class="main-nav" id="main-navigation" aria-label="Основная навигация">
-        <a href="#online">Совместная работа</a>
-        <a href="#formats">Форматы</a>
-        <a href="#knowledge">База знаний</a>
-        <a href="#approach">Как мы работаем</a>
-        <a class="nav-action" href="#join">Начать</a>
-      </nav>
+      {% with current_page=request.resolver_match.url_name %}
+        <nav class="main-nav" id="main-navigation" aria-label="Основная навигация">
+          <details class="nav-group{% if current_page == 'online_work' or current_page == 'individual_work' or current_page == 'field_specialist' %} is-current{% endif %}"{% if current_page == 'online_work' or current_page == 'individual_work' or current_page == 'field_specialist' %} open{% endif %}>
+            <summary>Действовать</summary>
+            <div class="nav-dropdown">
+              <a href="{% url 'online_work' %}"{% if current_page == 'online_work' %} aria-current="page"{% endif %}>Совместная работа онлайн</a>
+              <a href="{% url 'individual_work' %}"{% if current_page == 'individual_work' %} aria-current="page"{% endif %}>Индивидуальная работа</a>
+              <a href="{% url 'field_specialist' %}"{% if current_page == 'field_specialist' %} aria-current="page"{% endif %}>Выездной специалист</a>
+            </div>
+          </details>
+          <a href="{% url 'formats' %}"{% if current_page == 'formats' %} class="is-current" aria-current="page"{% endif %}>Форматы</a>
+          <details class="nav-group{% if current_page == 'seminars' or current_page == 'knowledge' or current_page == 'article_detail' %} is-current{% endif %}"{% if current_page == 'seminars' or current_page == 'knowledge' or current_page == 'article_detail' %} open{% endif %}>
+            <summary>Учиться</summary>
+            <div class="nav-dropdown">
+              <a href="{% url 'seminars' %}"{% if current_page == 'seminars' %} aria-current="page"{% endif %}>Семинары</a>
+              <a href="{% url 'knowledge' %}"{% if current_page == 'knowledge' %} aria-current="page"{% elif current_page == 'article_detail' %} aria-current="location"{% endif %}>База знаний</a>
+            </div>
+          </details>
+          <details class="nav-group{% if current_page == 'blog' %} is-current{% endif %}"{% if current_page == 'blog' %} open{% endif %}>
+            <summary>Разбираться</summary>
+            <div class="nav-dropdown">
+              <a href="{% url 'blog' %}"{% if current_page == 'blog' %} aria-current="page"{% endif %}>Блог</a>
+            </div>
+          </details>
+          <a href="{% url 'about' %}"{% if current_page == 'about' %} class="is-current" aria-current="page"{% endif %}>О проекте</a>
+          <a class="nav-action" href="{% url 'contacts' %}"{% if current_page == 'contacts' %} aria-current="page"{% endif %}>Контакты</a>
+        </nav>
+      {% endwith %}
     </div>
   </header>
 
+  {% if breadcrumbs %}
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <div class="container">
+        <ol>
+          {% for item in breadcrumbs %}
+            <li>
+              {% if item.url %}
+                <a href="{{ item.url }}">{{ item.label }}</a>
+              {% else %}
+                <span aria-current="page">{{ item.label }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </nav>
+  {% endif %}
+
   <main>
+    {% if messages %}
+      <div class="container messages" aria-live="polite">
+        {% for message in messages %}
+          <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 
@@ -51,9 +97,12 @@
       </a>
       <p>Можно просто начать.</p>
       <nav aria-label="Дополнительная навигация">
-        <a href="#online">Совместная работа</a>
-        <a href="#formats">Форматы</a>
-        <a href="#knowledge">База знаний</a>
+        <a href="{% url 'formats' %}">Форматы</a>
+        <a href="{% url 'knowledge' %}">База знаний</a>
+        <a href="{% url 'blog' %}">Блог</a>
+        <a href="{% url 'about' %}">О проекте</a>
+        <a href="{% url 'contacts' %}">Контакты</a>
+        <a href="{% url 'privacy' %}">Обработка данных</a>
       </nav>
     </div>
   </footer>

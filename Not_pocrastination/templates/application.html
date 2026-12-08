@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Заявка — Нет прокрастинации{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <p class="eyebrow">Следующий небольшой шаг</p>
+    <h1>{{ form_title }}</h1>
+    <p class="page-lead">{{ form_intro }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container form-layout">
+    <div>
+      <h2>Расскажите, что вам подходит.</h2>
+      <p>Укажите способ связи и, если хотите, коротко опишите задачу. Это не запись на конкретное время и не обещание доступности услуги.</p>
+      <p class="notice">Автоматические письма не отправляются. Обращение сохраняется в базе сайта и доступно его администраторам.</p>
+    </div>
+    <form class="site-form" method="post" novalidate>
+      {% include "includes/request_form_fields.html" %}
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Индивидуальная работа — Нет прокрастинации{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div data-reveal>
+      <p class="eyebrow">Один на один</p>
+      <h1>Спокойно разобрать то, что не получается начать.</h1>
+      <p class="page-lead">Индивидуальная работа помогает прояснить задачу, выбрать приоритет и найти небольшой следующий шаг.</p>
+      <a class="button button-primary" href="{% url 'application' %}?service=individual">Оставить заявку</a>
+    </div>
+    <figure class="page-image" data-reveal>
+      <img src="{% static 'images/individual-work.jpg' %}" alt="Два человека обсуждают задачу за столом">
+    </figure>
+  </div>
+</section>
+<section class="section">
+  <div class="container two-column-content">
+    <div>
+      <p class="eyebrow">С чем можно обратиться</p>
+      <h2>Когда нужен персональный темп.</h2>
+    </div>
+    <ul class="check-list">
+      <li>Трудно понять, с чего начать большой проект.</li>
+      <li>Накопилось много дел и сложно выбрать приоритет.</li>
+      <li>Планирование не учитывает реальные силы и обстоятельства.</li>
+      <li>Нужно проговорить задачу и разложить её на действия.</li>
+    </ul>
+  </div>
+</section>
+<section class="section soft-section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Как строится работа</p>
+      <h2>От ситуации — к следующему шагу</h2>
+    </div>
+    <ol class="steps-grid">
+      <li><span>01</span><h3>Прояснить запрос</h3><p>Обсудить, что важно и что мешает.</p></li>
+      <li><span>02</span><h3>Выбрать приоритет</h3><p>Отделить главное от срочного и лишнего.</p></li>
+      <li><span>03</span><h3>Наметить действие</h3><p>Найти конкретный шаг посильного размера.</p></li>
+      <li><span>04</span><h3>Подвести итог</h3><p>Понять, что сработало и что изменить дальше.</p></li>
+    </ol>
+    <p class="notice">Куратор помогает с самоорганизацией, но не оказывает медицинскую или психотерапевтическую помощь. Условия и стоимость пока не опубликованы.</p>
+    <a class="button button-primary" href="{% url 'application' %}?service=individual">Обсудить формат</a>
+  </div>
+</section>
+{% endblock %}

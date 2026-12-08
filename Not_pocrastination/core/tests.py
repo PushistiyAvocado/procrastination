@@ -1,34 +1,125 @@
 from django.test import TestCase
+from django.urls import reverse
+
+from .content import FEATURED_ARTICLE_SLUGS
+from .models import SiteRequest
 
 
-class HomepageTests(TestCase):
-    def test_homepage_uses_the_approved_section_headings(self):
-        response = self.client.get("/")
+class SitePageTests(TestCase):
+    def test_homepage_shows_featured_articles_without_distractions(self):
+        response = self.client.get(reverse('home'))
 
         self.assertEqual(response.status_code, 200)
-        for heading in (
-            "Хватит откладывать. Давайте начнём вместе.",
-            "Не просто присутствовать, а двигаться к результату.",
-            "Выберите подходящий формат",
-            "Понять, что происходит",
-            "Как мы работаем",
-        ):
-            with self.subTest(heading=heading):
-                self.assertContains(response, heading)
+        self.assertEqual(
+            [article['slug'] for article in response.context['featured_articles']],
+            list(FEATURED_ARTICLE_SLUGS),
+        )
+        self.assertContains(response, '4 минуты')
+        self.assertContains(response, 'Хватит откладывать. Давайте начнём вместе.')
+        self.assertNotContains(response, 'Выберите, что сейчас мешает')
+        self.assertNotContains(response, 'focus-duration')
 
-    def test_homepage_shows_three_knowledge_previews_and_local_images(self):
-        response = self.client.get("/")
+    def test_primary_pages_render_with_breadcrumbs(self):
+        page_names = (
+            'formats',
+            'online_work',
+            'individual_work',
+            'seminars',
+            'field_specialist',
+            'knowledge',
+            'blog',
+            'about',
+            'contacts',
+            'application',
+            'privacy',
+        )
 
-        self.assertContains(response, "Что такое прокрастинация и почему это не лень")
-        self.assertContains(response, "Помодоро и мягкие интервалы: ритм, в котором не хочется сбежать")
-        self.assertContains(response, "Как выстроить день без насилия над собой")
-        self.assertContains(response, "images/home-workspace.jpg")
-        self.assertContains(response, "images/online-work.jpg")
-        self.assertContains(response, "images/individual-work.jpg")
-        self.assertEqual(response.content.count(b'class="knowledge-card"'), 3)
+        for page_name in page_names:
+            with self.subTest(page=page_name):
+                response = self.client.get(reverse(page_name))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'aria-label="Хлебные крошки"')
 
-    def test_homepage_does_not_show_the_removed_start_prompt_or_problem_picker(self):
-        response = self.client.get("/")
+    def test_navigation_expands_and_marks_the_current_page(self):
+        response = self.client.get(reverse('online_work'))
 
-        self.assertNotContains(response, "Попробуйте начать прямо сейчас")
-        self.assertNotContains(response, "Выберите, что сейчас мешает")
+        self.assertContains(response, '<details class="nav-group is-current" open>')
+        self.assertContains(
+            response,
+            'href="/online-work/" aria-current="page"',
+        )
+
+    def test_knowledge_search_and_category_filter(self):
+        search_response = self.client.get(
+            reverse('knowledge'),
+            {'q': 'Помодоро'},
+        )
+        category_response = self.client.get(
+            reverse('knowledge'),
+            {'category': 'Практики'},
+        )
+
+        self.assertEqual(search_response.status_code, 200)
+        self.assertEqual(len(search_response.context['articles']), 1)
+        self.assertEqual(category_response.status_code, 200)
+        self.assertTrue(category_response.context['articles'])
+        self.assertTrue(all(
+            article['category'] == 'Практики'
+            for article in category_response.context['articles']
+        ))
+
+    def test_article_detail_has_related_links_and_unknown_slug_is_404(self):
+        response = self.client.get(
+            reverse('article_detail', args=('chto-takoe-prokrastinatsiya',))
+        )
+        unknown_response = self.client.get(
+            reverse('article_detail', args=('missing-article',))
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context['related_articles'])
+        self.assertEqual(unknown_response.status_code, 404)
+
+
+class SiteRequestTests(TestCase):
+    def setUp(self):
+        self.form_data = {
+            'full_name': 'Алексей',
+            'email': 'alex@example.com',
+            'service': SiteRequest.Service.ONLINE,
+            'message': 'Хочу узнать о формате.',
+            'privacy_consent': 'on',
+        }
+
+    def test_application_prefills_requested_service(self):
+        response = self.client.get(
+            reverse('application'),
+            {'service': SiteRequest.Service.ONLINE},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.context['form']['service'].value(),
+            SiteRequest.Service.ONLINE,
+        )
+
+    def test_valid_contact_submission_is_saved(self):
+        response = self.client.post(
+            reverse('contacts'),
+            {**self.form_data, 'service': SiteRequest.Service.GENERAL},
+            follow=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(SiteRequest.objects.count(), 1)
+        self.assertContains(response, 'Обращение сохранено')
+        self.assertContains(response, 'срок ответа пока не установлен')
+
+    def test_missing_privacy_consent_does_not_save_submission(self):
+        form_data = {**self.form_data}
+        del form_data['privacy_consent']
+        response = self.client.post(reverse('application'), form_data)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(SiteRequest.objects.count(), 0)
+        self.assertIn('privacy_consent', response.context['form'].errors)

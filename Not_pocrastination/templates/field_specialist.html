@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Выездной специалист — Нет прокрастинации{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <p class="eyebrow">Индивидуальный формат</p>
+    <h1>Поддержка там, где вы занимаетесь своими делами.</h1>
+    <p class="page-lead">Выездной формат можно обсудить, если присутствие другого человека помогло бы начать или организовать работу.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container two-column-content">
+    <div>
+      <p class="eyebrow">Границы формата</p>
+      <h2>Помочь организовать работу — не сделать её за вас.</h2>
+    </div>
+    <div>
+      <p>Это не медицинская услуга, не уборка и не выполнение бытовых поручений. Речь может идти о совместном планировании и поддержке в начале вашей задачи.</p>
+      <p class="notice">Территория обслуживания, доступность и стоимость пока не опубликованы. Заявка помогает обсудить запрос, но не гарантирует выезд.</p>
+      <a class="button button-primary" href="{% url 'application' %}?service=field">Оставить запрос</a>
+    </div>
+  </div>
+</section>
+<section class="section soft-section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Что можно обсудить</p>
+      <h2>Сначала — задача и подходящие условия</h2>
+    </div>
+    <ol class="steps-grid">
+      <li><span>01</span><h3>Описать ситуацию</h3><p>Что вы хотите сделать и где обычно возникает затруднение.</p></li>
+      <li><span>02</span><h3>Уточнить формат</h3><p>Какое присутствие и поддержка были бы комфортны.</p></li>
+      <li><span>03</span><h3>Проверить возможность</h3><p>Обсудить территорию и условия до любых договорённостей.</p></li>
+    </ol>
+  </div>
+</section>
+{% endblock %}

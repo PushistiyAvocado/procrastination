@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Совместная работа онлайн — Нет прокрастинации{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <div data-reveal>
+      <p class="eyebrow">Совместная работа онлайн</p>
+      <h1>Не нужно справляться в одиночку.</h1>
+      <p class="page-lead">Вы работаете над своим делом в общей онлайн-комнате. Куратор помогает найти следующий шаг, если это нужно.</p>
+      <a class="button button-primary" href="{% url 'application' %}?service=online">Оставить заявку</a>
+    </div>
+    <figure class="page-image" data-reveal>
+      <img src="{% static 'images/online-work.jpg' %}" alt="Участник работает за ноутбуком в онлайн-комнате">
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container content-narrow" data-reveal>
+    <p class="eyebrow">Что это за формат</p>
+    <h2>Каждый занимается своим делом — но не в одиночку.</h2>
+    <p>Это не лекция и не обычная видеоконференция. Участники подключаются со своими задачами, работают в общем ритме и при необходимости могут обратиться к куратору.</p>
+    <p>Формат может подойти учащимся, специалистам, фрилансерам и людям с личными проектами, которым не хватает внешней структуры.</p>
+  </div>
+</section>
+
+<section class="section soft-section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">С чем можно прийти</p>
+      <h2>Выберите, что сейчас мешает</h2>
+      <p>Не обязательно сразу знать, как решить проблему. Начните с того, что ближе к вашей ситуации.</p>
+    </div>
+    <div class="blocker-grid">
+      <a class="blocker-card" href="{% url 'article_detail' 'pravilo-5-minut' %}">
+        <span>01</span><h3>Не получается начать</h3>
+        <p>Попробуйте уменьшить первый шаг.</p>
+        <strong>Правило пяти минут →</strong>
+      </a>
+      <a class="blocker-card" href="{% url 'article_detail' 'den-bez-nasiliya' %}">
+        <span>02</span><h3>Слишком много дел</h3>
+        <p>Выберите главное и освободите место для пауз.</p>
+        <strong>Мягкое планирование →</strong>
+      </a>
+      <a class="blocker-card" href="{% url 'article_detail' 'pomodoro-myagkie-intervaly' %}">
+        <span>03</span><h3>Трудно сосредоточиться</h3>
+        <p>Подберите короткий рабочий интервал.</p>
+        <strong>Мягкие интервалы →</strong>
+      </a>
+      <a class="blocker-card" href="{% url 'article_detail' 'chto-takoe-prokrastinatsiya' %}">
+        <span>04</span><h3>Хочу понять, что происходит</h3>
+        <p>Разобраться в механизме без обвинений.</p>
+        <strong>О прокрастинации →</strong>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container focus-layout">
+    <div>
+      <p class="eyebrow">Можно попробовать сейчас</p>
+      <h2>Небольшой фокус-блок</h2>
+      <p>Это личный таймер на этой странице, не подключение к онлайн-комнате и не запись на встречу.</p>
+      <label class="form-field" for="focus-task">
+        <span>Что вы хотите начать?</span>
+        <input id="focus-task" type="text" maxlength="160" placeholder="Например, открыть документ">
+      </label>
+      <label class="form-field" for="focus-duration">
+        <span>Длительность</span>
+        <select id="focus-duration">
+          <option value="10">10 минут</option>
+          <option value="15">15 минут</option>
+          <option value="25" selected>25 минут</option>
+          <option value="45">45 минут</option>
+        </select>
+      </label>
+      <div class="timer-actions">
+        <button class="button button-primary" type="button" data-timer-start>Начать</button>
+        <button class="button button-secondary" type="button" data-timer-reset>Сбросить</button>
+      </div>
+      <p class="timer-status" data-timer-status role="status" aria-live="polite">Можно начать, когда будете готовы.</p>
+    </div>
+    <div class="timer-display" data-focus-timer data-seconds="1500" aria-label="Оставшееся время">
+      <span data-timer-display>25:00</span>
+    </div>
+  </div>
+</section>
+
+<section class="section soft-section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Как проходит встреча</p>
+      <h2>Простой общий ритм</h2>
+    </div>
+    <ol class="steps-grid">
+      <li><span>01</span><h3>Подключиться</h3><p>Участники приходят со своими задачами.</p></li>
+      <li><span>02</span><h3>Выбрать шаг</h3><p>Каждый определяет, с чего начнёт.</p></li>
+      <li><span>03</span><h3>Поработать</h3><p>Можно заниматься в своём темпе и делать паузы.</p></li>
+      <li><span>04</span><h3>Подвести итог</h3><p>Отметить продвижение и следующий шаг.</p></li>
+    </ol>
+    <p class="notice">Расписание онлайн-встреч пока не опубликовано. Заявка не подтверждает запись на конкретное время.</p>
+    <a class="button button-primary" href="{% url 'application' %}?service=online">Оставить заявку</a>
+  </div>
+</section>
+{% endblock %}

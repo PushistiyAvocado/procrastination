@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Семинары — Нет прокрастинации{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <p class="eyebrow">Учиться и пробовать</p>
+    <h1>Семинары</h1>
+    <p class="page-lead">Практические встречи о прокрастинации, планировании, концентрации и привычках — без гонки за идеальной продуктивностью.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="empty-state" data-reveal>
+      <p class="eyebrow">Расписание пока не опубликовано</p>
+      <h2>Ближайших семинаров пока нет в расписании.</h2>
+      <p>Мы не показываем вымышленные даты и условия. Пока можно изучить материалы базы знаний или оставить общий запрос.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{% url 'knowledge' %}">Перейти к статьям</a>
+        <a class="text-link" href="{% url 'application' %}?service=seminar">Спросить о семинарах →</a>
+      </div>
+    </div>
+    <div class="topic-grid">
+      <article><h3>Понимание прокрастинации</h3><p>Что мешает началу и как поддержать себя без обвинений.</p></article>
+      <article><h3>Планирование</h3><p>Как выбирать приоритеты и учитывать свой ритм.</p></article>
+      <article><h3>Концентрация</h3><p>Как подбирать интервалы и бережно возвращаться к задаче.</p></article>
+      <article><h3>Привычки и инструменты</h3><p>Практики, которые можно адаптировать к своей жизни.</p></article>
+    </div>
+  </div>
+</section>
+{% endblock %}

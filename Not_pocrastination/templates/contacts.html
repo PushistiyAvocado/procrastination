@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Контакты — Нет прокрастинации{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <p class="eyebrow">Связаться с проектом</p>
+    <h1>{{ form_title }}</h1>
+    <p class="page-lead">{{ form_intro }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container form-layout">
+    <div>
+      <h2>Напишите через форму.</h2>
+      <p>Пока не указаны публичные телефон, электронная почта или социальные сети. Не оставляйте в сообщении чувствительные данные.</p>
+      <p class="notice">Обращение сохраняется в базе сайта. Автоматическая отправка письма и срок ответа не настроены.</p>
+    </div>
+    <form class="site-form" method="post" novalidate>
+      {% include "includes/request_form_fields.html" %}
+    </form>
+  </div>
+</section>
+{% endblock %}
