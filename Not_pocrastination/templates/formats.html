@@ -21,7 +21,7 @@
           <p class="format-label">Формат поддержки</p>
           <h2>{{ format.title }}</h2>
           <p>{{ format.description }}</p>
-          <a class="format-link" href="{{ format.url }}">Подробнее <span aria-hidden="true">→</span></a>
+          <a class="format-link" href="{{ format.url }}" aria-label="Подробнее: {{ format.title }}">Подробнее <span aria-hidden="true">→</span></a>
         </article>
       {% endfor %}
     </div>

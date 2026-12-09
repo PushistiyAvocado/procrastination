@@ -48,6 +48,22 @@ HOMEPAGE_FORMAT_IMAGES = {
     },
 }
 
+HOMEPAGE_FORMAT_COPY = {
+    'individual_work': {
+        'title': 'Персональная поддержка онлайн',
+        'description': (
+            'Индивидуальная работа онлайн со специалистом, который поможет '
+            'приступить к важным делам, преодолеть затруднения и не потерять направление.'
+        ),
+    },
+    'field_specialist': {
+        'description': (
+            'Специалист приезжает к вам, чтобы помочь разобраться с задачами '
+            'и приступить к работе непосредственно на месте.'
+        ),
+    },
+}
+
 
 def _breadcrumbs(*items):
     return [
@@ -64,6 +80,7 @@ def home(request):
     homepage_formats = [
         {
             **item,
+            **HOMEPAGE_FORMAT_COPY.get(item['url_name'], {}),
             **HOMEPAGE_FORMAT_IMAGES.get(item['url_name'], {}),
             'url': reverse(item['url_name']),
         }
