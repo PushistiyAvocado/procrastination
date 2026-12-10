@@ -35,8 +35,8 @@ FORMAT_CARDS = (
 
 HOMEPAGE_FORMAT_IMAGES = {
     'individual_work': {
-        'image': 'images/home-workspace.jpg',
-        'image_alt': 'Рабочее место с ноутбуком и блокнотом',
+        'image': 'images/online-work-support.png',
+        'image_alt': 'Участница получает индивидуальную поддержку онлайн',
     },
     'seminars': {
         'image': 'images/online-work.jpg',

@@ -27,3 +27,9 @@
 - [Помодоро и мягкие интервалы](article-pomodoro.png)
 - [Как выстроить день без насилия над собой](article-gentle-day.png)
 - [Когда нужен живой помощник](article-helper.png)
+
+## Updated homepage screenshots (December 2026)
+
+- Desktop, 1440 px: [homepage-desktop.png](homepage-desktop.png)
+- Tablet, 768 px: [homepage-tablet.png](homepage-tablet.png)
+- Mobile, 375 px: [homepage-mobile.png](homepage-mobile.png)

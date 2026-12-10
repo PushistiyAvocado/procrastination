@@ -5,11 +5,12 @@
 {% block description %}Совместная работа и практичные материалы, которые помогают начать с небольшого шага — без давления и гонки за продуктивностью.{% endblock %}
 
 {% block content %}
+<div class="home-page">
 <section class="hero" id="home">
   <div class="container hero-grid">
     <div class="hero-copy" data-reveal>
-      <p class="eyebrow">Пространство против прокрастинации</p>
-      <h1>Хватит откладывать. Давайте начнём вместе.</h1>
+      <p class="eyebrow">Спокойное место для трудных дел</p>
+      <h1>Начнём с одного небольшого шага — вместе.</h1>
       <p class="hero-lead">Помогаем приступить к тому, что уже давно хочется закончить — через совместную работу, поддержку куратора и понятные небольшие шаги.</p>
       <div class="hero-actions">
         <div class="hero-primary-action">
@@ -53,7 +54,7 @@
     <div class="online-copy" data-reveal>
       <p class="eyebrow">Совместная работа онлайн</p>
       <h2>Не просто присутствовать, а двигаться к результату.</h2>
-      <p>Вы занимаетесь своими делами в спокойной общей комнате. А если задача опять перешла в режим «я потом», можно обратиться к куратору. Вместе попробуем разобраться, с чего начать, — без контроля и оценок.</p>
+      <p>Вы работаете над своим делом в тихой общей комнате. Куратор по очереди подходит к каждому: спросит, как идёт, поможет найти следующий шаг, если задача застряла, и мягко вернёт к работе, если внимание ускользнуло. И поможет продолжить с того места, где вы остановились.</p>
       <a class="text-link" href="{% url 'online_work' %}">Как устроена встреча <span aria-hidden="true">→</span></a>
     </div>
     <figure class="online-photo" data-reveal>
@@ -78,6 +79,7 @@
         <p>Увидеть результат своих усилий.</p>
       </article>
     </div>
+    <!-- Placeholder: add a small decorative cat or dog by the workspace when an approved illustration is available. -->
   </div>
 </section>
 
@@ -94,10 +96,11 @@
           {% if format.image %}
             <img class="format-image" src="{% static format.image %}" alt="{{ format.image_alt }}">
           {% endif %}
-          <p class="format-label">Формат участия</p>
-          <h3>{{ format.title }}</h3>
-          <p>{{ format.description }}</p>
-          <a class="format-link" href="{{ format.url }}" aria-label="Подробнее: {{ format.title }}">Подробнее <span aria-hidden="true">→</span></a>
+          <div class="format-card-copy">
+            <h3>{{ format.title }}</h3>
+            <p>{{ format.description }}</p>
+            <a class="format-link" href="{{ format.url }}" aria-label="Подробнее: {{ format.title }}">Подробнее <span aria-hidden="true">→</span></a>
+          </div>
         </article>
       {% endfor %}
     </div>
@@ -115,7 +118,7 @@
       {% for article in featured_articles %}
         <article class="knowledge-card" data-reveal>
           <div class="knowledge-meta">
-            <span>{{ article.category }}</span>
+          <span class="category-marker{% if article.category == 'Основы' %} category-marker-foundation{% elif article.category == 'Практики' %} category-marker-practice{% endif %}">{{ article.category }}</span>
             <span>{{ article.reading_label }}</span>
           </div>
           <h3><a href="{% url 'article_detail' article.slug %}">{{ article.title }}</a></h3>
@@ -158,6 +161,19 @@
   </div>
 </section>
 
+<section class="team section" id="team" aria-labelledby="team-title">
+  <div class="container team-layout">
+    <div class="team-copy" data-reveal>
+      <p class="eyebrow">Проект сейчас и в планах</p>
+      <h2 id="team-title">Кто ведёт встречи</h2>
+      <p>Сейчас встречи ведёт основатель проекта. В планах — команда кураторов, которые разделяют те же принципы: без давления, с уважением к темпу и возможностям человека.</p>
+    </div>
+    <div class="team-art" aria-hidden="true" data-reveal>
+      <img src="{% static 'images/icons/conversation.svg' %}" alt="">
+    </div>
+  </div>
+</section>
+
 <section class="join section" id="join">
   <div class="container">
     <div class="join-panel" data-reveal>
@@ -170,4 +186,5 @@
     </div>
   </div>
 </section>
+</div>
 {% endblock %}
