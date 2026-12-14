@@ -1,21 +1,20 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Нет прокрастинации — пространство, чтобы начать{% endblock %}
-{% block description %}Совместная работа и практичные материалы, которые помогают начать с небольшого шага — без давления и гонки за продуктивностью.{% endblock %}
+{% block title %}Нет прокрастинации - пространство, чтобы начать{% endblock %}
+{% block description %}Совместная работа и практичные материалы, которые помогают начать с небольшого шага - без давления и гонки за продуктивностью.{% endblock %}
 
 {% block content %}
 <div class="home-page">
 <section class="hero" id="home">
   <div class="container hero-grid">
     <div class="hero-copy" data-reveal>
-      <p class="eyebrow">Спокойное место для трудных дел</p>
-      <h1>Начнём с одного небольшого шага — вместе.</h1>
-      <p class="hero-lead">Помогаем приступить к тому, что уже давно хочется закончить — через совместную работу, поддержку куратора и понятные небольшие шаги.</p>
+      <h1>Начнём с одного небольшого шага - вместе.</h1>
+      <p class="hero-lead">Помогаем приступить к тому, что уже давно хочется закончить - через совместную работу, поддержку куратора и понятные небольшие шаги.</p>
       <div class="hero-actions">
         <div class="hero-primary-action">
           <a class="button button-primary" href="{% url 'online_work' %}">Начать вместе</a>
-          <p>Начните с одной задачи — готовый план не нужен.</p>
+          <p>Начните с одной задачи - готовый план не нужен.</p>
         </div>
         <a class="text-link" href="{% url 'formats' %}">Выбрать формат <span aria-hidden="true">→</span></a>
       </div>
@@ -27,34 +26,11 @@
   </div>
 </section>
 
-<section class="familiar-section section" aria-labelledby="familiar-title">
-  <div class="container familiar-layout">
-    <figure class="familiar-photo" data-reveal>
-      <img src="{% static 'images/procrastination-phone.jpg' %}" alt="Девушка отвлеклась на телефон, пока важная задача ждёт на столе">
-    </figure>
-    <div class="familiar-copy" data-reveal>
-      <h2 id="familiar-title">Когда начать сложнее, чем сделать</h2>
-      <p class="familiar-lead">Вы знаете, что нужно сделать, но всё никак не получается приступить?</p>
-      <ul>
-        <li>Откладываете важные дела, хотя постоянно о них помните.</li>
-        <li>Вместо них занимаетесь мелочами, проверяете телефон или находите другие срочные дела.</li>
-        <li>Ждёте подходящего настроения, свободного времени или прилива сил.</li>
-        <li>Наконец садитесь за работу, но быстро отвлекаетесь и с трудом возвращаетесь к задаче.</li>
-        <li>К концу дня устаёте, а то, что действительно важно, снова остаётся на потом.</li>
-      </ul>
-      <p>И чем дольше откладываете, тем сложнее бывает начать. Появляется напряжение, недовольство собой, а иногда и ощущение, что вы просто не справляетесь.</p>
-      <p>Но дело не обязательно в лени или недостатке силы воли. Иногда трудно именно приступить, удержать внимание или понять, с какого шага начать.</p>
-      <p>А иногда для движения вперёд не хватает не знаний или желания, а поддержки со стороны. Человека, который поможет не потерять фокус, мягко напомнит о цели, поинтересуется продвижением и поможет вернуться к делу, если вы отвлеклись.</p>
-    </div>
-  </div>
-</section>
-
 <section class="online-section section" id="online">
   <div class="container online-panel">
     <div class="online-copy" data-reveal>
-      <p class="eyebrow">Совместная работа онлайн</p>
       <h2>Не просто присутствовать, а двигаться к результату.</h2>
-      <p>Вы работаете над своим делом в тихой общей комнате. Куратор по очереди подходит к каждому: спросит, как идёт, поможет найти следующий шаг, если задача застряла, и мягко вернёт к работе, если внимание ускользнуло. И поможет продолжить с того места, где вы остановились.</p>
+      <p>Вы работаете над своим делом в тихой онлайн-комнате, вместе с другими участниками. Куратор по очереди подключается в приватном канале к каждому: спросит, как идёт, поможет найти следующий шаг, если задача застряла, и мягко вернёт к работе, если внимание ускользнуло. И поможет разобраться, с чего начать.</p>
       <a class="text-link" href="{% url 'online_work' %}">Как устроена встреча <span aria-hidden="true">→</span></a>
     </div>
     <figure class="online-photo" data-reveal>
@@ -83,10 +59,126 @@
   </div>
 </section>
 
+<section class="procrastination-stats section" aria-labelledby="procrastination-stats-title">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <h2 id="procrastination-stats-title">Прокрастинация в цифрах</h2>
+      <p>Без запугивания и без коэффициентов: обобщённые ориентиры из научных обзоров — чтобы было понятнее, что это не про «лень».</p>
+    </div>
+    <div class="info-panel">
+      <article class="info-tile info-tile-ring" data-reveal>
+        <p class="info-kicker">Студенты</p>
+        <div class="info-ring-wrap">
+          <svg class="info-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle class="info-ring-track" cx="100" cy="100" r="82"></circle>
+            <!-- 85% — середина диапазона 75–95%; смещение дуги для окружности r=82 (длина ≈ 515) -->
+            <circle class="info-ring-value" cx="100" cy="100" r="82" style="--ring-offset: 77.3"></circle>
+          </svg>
+          <span class="info-ring-center">75–95%</span>
+        </div>
+        <p class="info-caption">регулярно откладывают дела</p>
+        <p class="info-note">и часто считают, что с ними что-то не так</p>
+      </article>
+
+      <article class="info-tile info-tile-pie" data-reveal>
+        <p class="info-kicker">Последняя минута</p>
+        <div class="info-pie-row">
+          <div class="info-pie" aria-hidden="true"></div>
+          <div class="info-pie-copy">
+            <p class="info-value">≈50%</p>
+            <p class="info-caption">каждый второй</p>
+          </div>
+        </div>
+        <p class="info-note">дотягивает задания до дедлайна — и дело тут не во вдохновении, а в стрессе</p>
+      </article>
+
+      <article class="info-tile info-tile-dots" data-reveal>
+        <p class="info-kicker">Взрослые</p>
+        <div class="info-dots" aria-hidden="true">{% for row in "1234567890" %}{% for cell in "1234567890" %}<span class="info-dot"></span>{% endfor %}{% endfor %}</div>
+        <p class="info-value">15–25 из 100</p>
+        <p class="info-caption">сталкиваются с хронической формой</p>
+        <p class="info-note">примерно каждый четвёртый-пятый — уже не «просто период»</p>
+      </article>
+
+      <article class="info-tile info-tile-bars" data-reveal>
+        <h3>Что чаще стоит за откладыванием</h3>
+        <p class="info-sub">Сила связи, без точных коэффициентов — как ориентир, а не диагноз.</p>
+        <ul class="info-bars">
+          <li class="info-bar">
+            <span class="info-bar-head">
+              <span class="info-bar-label">Низкая самоорганизация</span>
+              <span class="info-bar-tag">самая сильная связь</span>
+            </span>
+            <span class="info-bar-track"><span class="info-bar-fill" style="--bar: 100%"></span></span>
+          </li>
+          <li class="info-bar">
+            <span class="info-bar-head">
+              <span class="info-bar-label">Импульсивность и отвлекаемость</span>
+              <span class="info-bar-tag">заметная связь</span>
+            </span>
+            <span class="info-bar-track"><span class="info-bar-fill" style="--bar: 66%"></span></span>
+          </li>
+          <li class="info-bar">
+            <span class="info-bar-head">
+              <span class="info-bar-label">Телефон и лента под рукой</span>
+              <span class="info-bar-tag">заметная связь</span>
+            </span>
+            <span class="info-bar-track"><span class="info-bar-fill" style="--bar: 54%"></span></span>
+          </li>
+          <li class="info-bar">
+            <span class="info-bar-head">
+              <span class="info-bar-label">Страх неудачи и тревога</span>
+              <span class="info-bar-tag">умеренная связь</span>
+            </span>
+            <span class="info-bar-track"><span class="info-bar-fill" style="--bar: 40%"></span></span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="info-tile info-tile-helps" data-reveal>
+        <h3>Что помогает сдвинуться</h3>
+        <p class="info-sub">Приёмы, у которых в обзорах есть заметный эффект.</p>
+        <ol class="info-helps">
+          <li>
+            <span class="info-help-number">01</span>
+            <div>
+              <strong>План «если — то»</strong>
+              <p>«Если сяду за стол, то открою файл».</p>
+            </div>
+          </li>
+          <li>
+            <span class="info-help-number">02</span>
+            <div>
+              <strong>Короткие интервалы</strong>
+              <p>15–25 минут работы и пауза без вины.</p>
+            </div>
+          </li>
+          <li>
+            <span class="info-help-number">03</span>
+            <div>
+              <strong>Разбор мыслей</strong>
+              <p>Мягко оспорить «надо всё и сразу».</p>
+            </div>
+          </li>
+          <li>
+            <span class="info-help-number">04</span>
+            <div>
+              <strong>Человек рядом</strong>
+              <p>Кто-то, с кем легче начать и не потеряться.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="info-note">Эффект разный — от небольшого до заметного; одного универсального способа нет.</p>
+      </article>
+    </div>
+    <p class="stats-takeaway">Прокрастинация — это сбой саморегуляции, а не лень. И, что приятно, она поддаётся работе.</p>
+    <p class="stats-source">Обобщённые данные по обзорам: Steel (2007), Rozental et al. (2018), Malouff &amp; Schutte (2019), Sirois (2026).</p>
+  </div>
+</section>
+
 <section class="formats section" id="formats">
   <div class="container">
     <div class="section-heading" data-reveal>
-      <p class="eyebrow">Поддержка в разном формате</p>
       <h2>Выберите подходящий формат</h2>
       <p>Можно начать с того, что сейчас кажется наиболее удобным. Условия и доступность форматов уточняются перед обращением.</p>
     </div>
@@ -98,6 +190,7 @@
           {% endif %}
           <div class="format-card-copy">
             <h3>{{ format.title }}</h3>
+            <p class="format-meta">{{ format.duration }} · {{ format.rhythm }}</p>
             <p>{{ format.description }}</p>
             <a class="format-link" href="{{ format.url }}" aria-label="Подробнее: {{ format.title }}">Подробнее <span aria-hidden="true">→</span></a>
           </div>
@@ -107,10 +200,77 @@
   </div>
 </section>
 
+<section class="audience section" id="audience">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <h2>Кому это может быть полезно</h2>
+      <p>Прокрастинация выглядит по-разному: от «не могу сесть за диплом» до «завис в ленте вместо важного отчёта». Вот в каких ситуациях поддержка помогает.</p>
+    </div>
+    <div class="audience-grid">
+      <article class="audience-card" data-reveal>
+        <h3>Люди с личными проектами</h3>
+        <p>Книга, сайт, ремонт или наконец-то разобрать фотографии. Поддержим регулярность, чтобы проект не остался в заметках.</p>
+      </article>
+      <article class="audience-card" data-reveal>
+        <h3>Студенты и учащиеся</h3>
+        <p>Сессии, курсовые и дедлайны, которые всегда «потом». Помогаем начать учиться — хотя бы с одного абзаца.</p>
+      </article>
+      <article class="audience-card" data-reveal>
+        <h3>Фрилансеры и специалисты</h3>
+        <p>Когда нет офиса и начальника, который случайно заглядывает в экран. Помогаем создать внешний ритм и структуру.</p>
+      </article>
+      <article class="audience-card" data-reveal>
+        <h3>Кому трудно удерживать внимание</h3>
+        <p>Сложно сосредоточиться, переключиться и спланировать. Помогаем с интервалами и понятным следующим шагом.</p>
+      </article>
+      <article class="audience-card" data-reveal>
+        <h3>Люди с СДВГ</h3>
+        <p>Разбиваем большие задачи на маленькие и подстраиваем формат под ваш темп — без требований «просто собраться».</p>
+      </article>
+      <article class="audience-card" data-reveal>
+        <h3>Кому сейчас тяжело и не хватает сил</h3>
+        <p>Когда даже привычные дела даются трудно. Бережная поддержка без давления и без гонки за результатом.</p>
+      </article>
+    </div>
+    <p class="notice">Это не медицинский и не психотерапевтический сервис. Мы предлагаем организационную поддержку и не заменяем помощь специалистов по ментальному здоровью.</p>
+  </div>
+</section>
+
+<section class="familiar-section section" id="familiar" aria-labelledby="familiar-title">
+  <div class="container">
+    <div class="section-heading familiar-heading" data-reveal>
+      <h2 id="familiar-title">Когда начать сложнее, чем сделать</h2>
+      <p class="familiar-lead">Вы знаете, что нужно сделать, но всё никак не получается приступить?</p>
+    </div>
+
+    <div class="familiar-panel" data-reveal>
+      <ul class="familiar-list">
+        <li><span class="familiar-list-marker" aria-hidden="true"></span><span>Откладываете важное, хотя помните о нём.</span></li>
+        <li><span class="familiar-list-marker" aria-hidden="true"></span><span>Занимаетесь мелочами вместо главного.</span></li>
+        <li><span class="familiar-list-marker" aria-hidden="true"></span><span>Ждёте настроения или свободного времени.</span></li>
+        <li><span class="familiar-list-marker" aria-hidden="true"></span><span>Садитесь за работу, но быстро отвлекаетесь.</span></li>
+        <li><span class="familiar-list-marker" aria-hidden="true"></span><span>К концу дня важное снова остаётся на потом.</span></li>
+      </ul>
+
+      <figure class="familiar-photo">
+        <img src="{% static 'images/procrastination-phone.jpg' %}" alt="Девушка отвлеклась на телефон, пока важная задача ждёт на столе" width="1200" height="675">
+        <figcaption>Телефон здесь не враг — он просто очень хорошо умеет отвлекать.</figcaption>
+      </figure>
+    </div>
+
+    <div class="familiar-notes" data-reveal>
+      <p class="familiar-aside">Иногда проще переставить кружку, чем начать.</p>
+      <div class="familiar-notes-copy">
+        <p>И чем дольше откладываете, тем сложнее бывает начать — появляется напряжение и недовольство собой. Но дело не обязательно в лени: иногда трудно именно приступить, удержать внимание или понять, с чего начать.</p>
+        <p>Иногда для движения вперёд не хватает не знаний, а человека рядом — который поможет не потерять фокус и вернуться к делу, если вы отвлеклись.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="knowledge section" id="knowledge">
   <div class="container">
     <div class="section-heading" data-reveal>
-      <p class="eyebrow">База знаний</p>
       <h2>Понять, что происходит</h2>
       <p>Материалы о прокрастинации и самоорганизации — без обвинений и обещаний мгновенных перемен.</p>
     </div>
@@ -133,8 +293,8 @@
 <section class="principles section" id="approach">
   <div class="container">
     <div class="section-heading" data-reveal>
-      <p class="eyebrow">Наш подход</p>
       <h2>Как мы работаем</h2>
+      <p>Четыре принципа, которые определяют и содержание встреч, и тон разговора.</p>
     </div>
     <div class="principles-grid">
       <article class="principle-card" data-reveal>
@@ -145,7 +305,7 @@
       <article class="principle-card" data-reveal>
         <img src="{% static 'images/icons/steps.svg' %}" alt="" aria-hidden="true">
         <h3>Небольшими шагами</h3>
-        <p>Не обязательно решить всё сразу. Иногда достаточно немного продвинуться.</p>
+        <p>Не обязательно решать всё сразу. Иногда достаточно немного продвинуться.</p>
       </article>
       <article class="principle-card" data-reveal>
         <img src="{% static 'images/icons/steady-growth.svg' %}" alt="" aria-hidden="true">
@@ -161,26 +321,14 @@
   </div>
 </section>
 
-<section class="team section" id="team" aria-labelledby="team-title">
-  <div class="container team-layout">
-    <div class="team-copy" data-reveal>
-      <p class="eyebrow">Проект сейчас и в планах</p>
-      <h2 id="team-title">Кто ведёт встречи</h2>
-      <p>Сейчас встречи ведёт основатель проекта. В планах — команда кураторов, которые разделяют те же принципы: без давления, с уважением к темпу и возможностям человека.</p>
-    </div>
-    <div class="team-art" aria-hidden="true" data-reveal>
-      <img src="{% static 'images/icons/conversation.svg' %}" alt="">
-    </div>
-  </div>
-</section>
+<!-- Встречи ведёт основатель проекта; блок с командой появится, когда состав расширится. -->
 
 <section class="join section" id="join">
   <div class="container">
     <div class="join-panel" data-reveal>
       <div>
-        <p class="eyebrow">Без спешки</p>
         <h2>Можно начать с того формата, который подходит вам сейчас.</h2>
-        <p class="join-next-step">После отправки обращение сохранится на сайте. Автоматическое письмо и срок ответа пока не настроены.</p>
+        <p class="join-next-step">Оставьте заявку - свяжемся с вами и вместе выберем удобный формат и время.</p>
       </div>
       <a class="button button-dark" href="{% url 'application' %}">Оставить заявку</a>
     </div>
