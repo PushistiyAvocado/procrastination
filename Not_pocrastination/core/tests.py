@@ -118,7 +118,14 @@ class SitePageTests(TestCase):
         self.assertContains(online_response, 'Не нужно справляться в одиночку.')
         self.assertContains(
             online_response,
-            'Вы работаете над своим делом в общей онлайн-комнате.',
+            'Вы работаете над своим делом в тихой онлайн-комнате',
+        )
+        self.assertContains(online_response, 'Как проходит встреча')
+        self.assertContains(online_response, 'Куратор — поддержка, а не контроль')
+        self.assertContains(online_response, 'Что взять с собой')
+        self.assertContains(
+            online_response,
+            f'href="{reverse("application")}?service=online"',
         )
 
     def test_homepage_keeps_the_featured_article_data(self):

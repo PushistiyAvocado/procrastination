@@ -251,6 +251,7 @@ def knowledge(request):
 
     return render(request, 'knowledge.html', {
         'articles': filtered_articles,
+        'total_articles': len(ARTICLES),
         'books': BOOKS,
         'research': RESEARCH,
         'categories': ARTICLE_CATEGORIES,
