@@ -1,11 +1,12 @@
 # Скриншоты сайта
 
-Полноразмерные снимки текущей версии сайта. Для главной страницы сделаны отдельные версии для desktop и mobile; остальные страницы сняты при ширине окна 1440 px.
+Полноразмерные снимки текущей версии сайта. Для главной страницы сохранены отдельные версии для desktop, tablet и mobile; остальные страницы сняты при ширине окна 1440 px.
 
 ## Главные страницы
 
-- Главная — [desktop, окно 1024 px](homepage-desktop.png)
-- Главная — [mobile, окно 390 px](homepage-mobile.png)
+- Главная — [desktop, окно 1440 px](homepage-desktop.png)
+- Главная — [tablet, окно 768 px](homepage-tablet.png)
+- Главная — [mobile, окно 375 px](homepage-mobile.png)
 - [Предыдущий снимок главной](homepage.png)
 - [Форматы работы](formats.png)
 - [Совместная работа онлайн](online-work.png)
@@ -28,8 +29,3 @@
 - [Как выстроить день без насилия над собой](article-gentle-day.png)
 - [Когда нужен живой помощник](article-helper.png)
 
-## Updated homepage screenshots (December 2026)
-
-- Desktop, 1440 px: [homepage-desktop.png](homepage-desktop.png)
-- Tablet, 768 px: [homepage-tablet.png](homepage-tablet.png)
-- Mobile, 375 px: [homepage-mobile.png](homepage-mobile.png)

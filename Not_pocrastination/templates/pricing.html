@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Стоимость и условия — Нет прокрастинации{% endblock %}
+{% block body_class %}format-page{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner" data-reveal>
+    <h1>Стоимость и условия</h1>
+    <p class="page-lead">Цены и правила без подписок и обязательств. Можно прийти один раз и решить.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <h2>Форматы и стоимость</h2>
+      <p>Первая встреча бесплатно для совместной и индивидуальной работы. Далее — оплата за встречу, без подписок.</p>
+    </div>
+    <div class="table-wrap" data-reveal>
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Формат</th>
+            <th>Длительность</th>
+            <th>Стоимость</th>
+            <th>Перенос и оплата</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Совместная работа онлайн</td>
+            <td>60–90 минут</td>
+            <td>300 ₽ за встречу (первая бесплатно)</td>
+            <td>Перенос по договорённости при предупреждении заранее. Оплата по согласованию, без обязательств.</td>
+          </tr>
+          <tr>
+            <td>Индивидуальная работа онлайн</td>
+            <td>50 минут</td>
+            <td>600 ₽ за встречу (первая бесплатно)</td>
+            <td>Перенос по договорённости при предупреждении заранее. Оплата по согласованию, без обязательств.</td>
+          </tr>
+          <tr>
+            <td>Семинары</td>
+            <td>90 минут</td>
+            <td>Стоимость в анонсе конкретного семинара</td>
+            <td>Условия публикуются вместе с анонсом семинара.</td>
+          </tr>
+          <tr>
+            <td>Выездной специалист</td>
+            <td>2–3 часа</td>
+            <td>Обсуждается отдельно</td>
+            <td>Территория, доступность и стоимость согласуются заранее.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="notice">Материалы базы знаний — бесплатно.</p>
+  </div>
+</section>
+
+<section class="section soft-section">
+  <div class="container faq-layout">
+    <div class="section-heading" data-reveal>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details class="faq-item">
+        <summary>Можно ли прийти один раз?</summary>
+        <p>Да. Без подписок и обязательств: можно прийти один раз и решить.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Можно перенести встречу?</summary>
+        <p>Да, по договорённости при предупреждении заранее.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

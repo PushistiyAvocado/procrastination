@@ -1,15 +1,15 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}База знаний — Нет прокрастинации{% endblock %}
 {% block content %}
-<section class="page-hero">
+<section class="page-hero knowledge-hero">
   <div class="container page-hero-inner">
-    <p class="eyebrow">Разбираться</p>
     <h1>База знаний</h1>
     <p class="page-lead">Практические материалы о прокрастинации, планировании, концентрации и привычках.</p>
   </div>
 </section>
-<section class="section">
+<section class="section knowledge-content">
   <div class="container">
     <form class="knowledge-filters" method="get" action="{% url 'knowledge' %}">
       <label class="form-field" for="knowledge-query">
@@ -53,6 +53,52 @@
         <h2>По этому запросу ничего не нашлось.</h2>
         <p>Попробуйте изменить слова поиска или посмотреть все материалы.</p>
         <a class="button button-secondary" href="{% url 'knowledge' %}">Показать все статьи</a>
+      </div>
+    {% endif %}
+
+    {% if research %}
+      <section class="research-block" aria-labelledby="research-heading">
+        <div class="section-heading" data-reveal>
+          <h2 id="research-heading">Исследования</h2>
+          <p>Научные публикации о причинах прокрастинации и способах работы с ней.</p>
+        </div>
+        <div class="research-grid">
+          {% for item in research %}
+            <article class="research-card" data-reveal>
+              <h3>{{ item.title }}</h3>
+              <p class="research-meta">{{ item.authors }}</p>
+              <p>{{ item.summary }}</p>
+              <a class="format-link" href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Открыть публикацию <span aria-hidden="true">→</span></a>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if books %}
+      <div class="books-block">
+        <div class="section-heading" data-reveal>
+          <h2>Полезная литература</h2>
+          <p>Небольшая подборка книг, с которых удобно начать. Это не учебная программа и не реклама — просто то, что часто советуют и к чему полезно возвращаться.</p>
+        </div>
+        <div class="books-grid">
+          {% for book in books %}
+            <article class="book-card" data-reveal>
+              {% if book.cover %}
+                <div class="book-cover">
+                  <img src="{% static book.cover %}" alt="{{ book.cover_alt }}" loading="lazy" width="420" height="634">
+                </div>
+              {% endif %}
+              <div class="book-copy">
+                <h3><a href="{% url 'book_detail' book.slug %}">{{ book.title }}</a></h3>
+                <p class="book-author">{{ book.author }}{% if book.original %} · {{ book.original }}{% endif %}</p>
+                <p>{{ book.note }}</p>
+                <a class="format-link" href="{% url 'book_detail' book.slug %}">Подробнее о книге <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+        <p class="notice">Даже просто открыть книгу и прочитать введение — уже считается.</p>
       </div>
     {% endif %}
   </div>

@@ -1,30 +1,104 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Семинары — Нет прокрастинации{% endblock %}
+{% block body_class %}format-page{% endblock %}
 {% block content %}
 <section class="page-hero">
-  <div class="container page-hero-inner">
-    <p class="eyebrow">Учиться и пробовать</p>
-    <h1>Семинары</h1>
-    <p class="page-lead">Практические встречи о прокрастинации, планировании, концентрации и привычках — без гонки за идеальной продуктивностью.</p>
+  <div class="container page-hero-grid">
+    <div data-reveal>
+      <h1>Семинары</h1>
+      <p class="page-lead">Практические встречи о прокрастинации, планировании, концентрации и привычках — без гонки за идеальной продуктивностью.</p>
+      <div class="page-hero-actions">
+        <a class="button button-primary" href="{% url 'application' %}?service=seminar">Спросить о семинарах</a>
+      </div>
+    </div>
+    <figure class="page-image" data-reveal>
+      <img src="{% static 'images/AdobeStock_283135206.jpeg' %}" alt="Участники семинара за ноутбуком обсуждают задачу">
+    </figure>
   </div>
 </section>
+
 <section class="section">
   <div class="container">
     <div class="empty-state" data-reveal>
-      <p class="eyebrow">Расписание пока не опубликовано</p>
       <h2>Ближайших семинаров пока нет в расписании.</h2>
-      <p>Мы не показываем вымышленные даты и условия. Пока можно изучить материалы базы знаний или оставить общий запрос.</p>
+      <p>Мы не показываем выдуманные даты и условия. Пока можно изучить материалы базы знаний или оставить общий запрос.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="{% url 'knowledge' %}">Перейти к статьям</a>
         <a class="text-link" href="{% url 'application' %}?service=seminar">Спросить о семинарах <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="topic-grid">
+  </div>
+</section>
+
+<section class="section soft-section">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <h2>Что будет на семинарах</h2>
+    </div>
+    <div class="topic-grid" data-reveal>
       <article><h3>Понимание прокрастинации</h3><p>Что мешает началу и как поддержать себя без обвинений.</p></article>
       <article><h3>Планирование</h3><p>Как выбирать приоритеты и учитывать свой ритм.</p></article>
       <article><h3>Концентрация</h3><p>Как подбирать интервалы и бережно возвращаться к задаче.</p></article>
       <article><h3>Привычки и инструменты</h3><p>Практики, которые можно адаптировать к своей жизни.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-column-content">
+    <div data-reveal>
+      <h2>Не лекция, а практика.</h2>
+    </div>
+    <div data-reveal>
+      <p>Формат рассчитан на то, чтобы уйти с готовым действием, а не с конспектом.</p>
+      <ul class="check-list">
+        <li>Короткая теория без воды — только то, что можно применить.</li>
+        <li>Разбор реальных ситуаций и примеров.</li>
+        <li>Небольшие упражнения, которые можно сделать прямо на встрече.</li>
+        <li>Место для вопросов — в том числе «а если у меня не получается».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-column-content">
+    <div data-reveal>
+      <h2>Для кого семинары</h2>
+    </div>
+    <ul class="check-list" data-reveal>
+      <li>Хочется понять, почему не получается начать, без обвинений.</li>
+      <li>Нужны конкретные инструменты планирования и концентрации.</li>
+      <li>Полезно разобрать свою ситуацию с другими.</li>
+      <li>Хочется уйти с готовым действием, а не с конспектом.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section soft-section">
+  <div class="container faq-layout">
+    <div class="section-heading" data-reveal>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details class="faq-item">
+        <summary>Нужна ли подготовка?</summary>
+        <p>Нет. Приходите как есть.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Это лекция?</summary>
+        <p>Нет, это практическая встреча с упражнениями и разбором.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Можно задавать вопросы?</summary>
+        <p>Да, для этого есть время.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Будет ли запись?</summary>
+        <p>Пока не обещаем. Если появится — сообщим.</p>
+      </details>
     </div>
   </div>
 </section>

@@ -3,7 +3,7 @@ from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
-from .content import ARTICLES, ARTICLE_CATEGORIES, FEATURED_ARTICLE_SLUGS
+from .content import ARTICLES, ARTICLE_CATEGORIES, BLOG_POSTS, BOOKS, FEATURED_ARTICLE_SLUGS, RESEARCH
 from .forms import SiteRequestForm
 from .models import SiteRequest
 
@@ -11,49 +11,122 @@ from .models import SiteRequest
 FORMAT_CARDS = (
     {
         'title': 'Совместная работа онлайн',
-        'description': 'Своя задача, общий рабочий ритм и возможность обратиться к куратору.',
+        'description': (
+            'Тихая онлайн-комната, общий ритм и куратор рядом. Если одному '
+            'трудно начать и удержать фокус — это ваш формат.'
+        ),
+        'duration': '60–90 минут',
+        'rhythm': '1–2 раза в неделю',
+        'group': 'до 6 участников',
+        'includes': (
+            'Короткий круг в начале: с чем пришли и что планируете.',
+            'Работа в общем ритме — с камерой или без.',
+            'Куратор по очереди подключается и помогает вернуться к делу.',
+        ),
         'image': 'images/online-work.jpg',
         'url_name': 'online_work',
+        'badge': 'Первая встреча бесплатно',
     },
     {
-        'title': 'Индивидуальная работа',
-        'description': 'Спокойно разобрать ситуацию и выбрать подходящий следующий шаг.',
+        'title': 'Индивидуальная работа онлайн',
+        'description': (
+            'Всё внимание — на вашу задачу и ваш темп. Если нужно разобраться '
+            'без группы и не потерять направление — выбирайте этот формат.'
+        ),
+        'duration': '50 минут',
+        'rhythm': 'по договорённости',
+        'group': 'один на один',
+        'includes': (
+            'Разбор ситуации: что именно не получается начать.',
+            'Выбор приоритета и отказ от лишнего на эту неделю.',
+            'План из нескольких конкретных действий и точка проверки.',
+        ),
         'image': 'images/individual-work.jpg',
         'url_name': 'individual_work',
+        'badge': 'Первая встреча бесплатно',
     },
     {
         'title': 'Семинары',
-        'description': 'Практические темы о планировании, внимании и привычках.',
+        'description': (
+            'Практические встречи без лекций «на потом». Если хочется понять '
+            'механизм и сразу попробовать инструменты — сюда.'
+        ),
+        'duration': '90 минут',
+        'rhythm': 'по расписанию',
+        'group': 'небольшая группа',
+        'includes': (
+            'Короткая теория — только то, что можно применить.',
+            'Упражнения прямо на встрече.',
+            'Разбор реальных ситуаций участников.',
+        ),
+        'image': 'images/AdobeStock_283135206.jpeg',
         'url_name': 'seminars',
     },
     {
         'title': 'Выездной специалист',
-        'description': 'Возможность обсудить поддержку на месте; условия пока уточняются.',
+        'description': (
+            'Поддержка там, где вы работаете. Если нужна помощь на месте — '
+            'обсудим возможность и условия.'
+        ),
+        'duration': '2–3 часа',
+        'rhythm': 'по договорённости',
+        'group': 'индивидуально',
+        'includes': (
+            'Разговор о задаче и о том, что мешает именно здесь.',
+            'Совместное планирование рабочего места и порядка действий.',
+            'Первый шаг рядом и договорённость на следующую неделю.',
+        ),
+        'image': 'images/field-specialist.jpg',
         'url_name': 'field_specialist',
+    },
+)
+
+FORMATS_FAQ = (
+    {
+        'question': 'Нужно ли приходить с готовым планом?',
+        'answer': (
+            'Нет. Достаточно знать, какое дело вы хотите сдвинуть. '
+            'Разобраться с шагами можно на месте.'
+        ),
+    },
+    {
+        'question': 'Это психотерапия?',
+        'answer': (
+            'Нет. Мы предлагаем организационную поддержку: помочь начать, '
+            'структурировать работу и не потерять ритм. Медицинскую и '
+            'психотерапевтическую помощь мы не оказываем и не заменяем.'
+        ),
+    },
+    {
+        'question': 'Что делать, если я не смогу посетить встречу?',
+        'answer': (
+            'Достаточно предупредить заранее. Пропуск встречи — не повод '
+            'для чувства вины и не повод бросать формат.'
+        ),
     },
 )
 
 HOMEPAGE_FORMAT_IMAGES = {
     'individual_work': {
-        'image': 'images/online-work-support.png',
-        'image_alt': 'Участница получает индивидуальную поддержку онлайн',
+        'image': 'images/personal-support-online.jpg',
+        'image_alt': 'Женщина на онлайн-встрече со специалистом смотрит на ноутбук и делает записи',
     },
     'seminars': {
-        'image': 'images/online-work.jpg',
-        'image_alt': 'Участники онлайн-встречи на экране ноутбука',
+        'image': 'images/AdobeStock_283135206.jpeg',
+        'image_alt': 'Участники семинара за ноутбуком обсуждают задачу',
     },
     'field_specialist': {
-        'image': 'images/individual-work.jpg',
-        'image_alt': 'Два человека обсуждают задачу за столом',
+        'image': 'images/field-specialist.jpg',
+        'image_alt': 'Две женщины за столом обсуждают задачу и делают записи на доске',
     },
 }
 
 HOMEPAGE_FORMAT_COPY = {
     'individual_work': {
-        'title': 'Персональная поддержка онлайн',
+        'title': 'Индивидуальная работа онлайн',
         'description': (
-            'Индивидуальная работа онлайн со специалистом, который поможет '
-            'приступить к важным делам, преодолеть затруднения и не потерять направление.'
+            'Специалист рядом в онлайн-встрече: поможет приступить к важным делам, '
+            'разобраться с затруднениями и не потерять направление.'
         ),
     },
     'field_specialist': {
@@ -70,6 +143,10 @@ def _breadcrumbs(*items):
         {'label': label, 'url': reverse(url_name)} if url_name else {'label': label}
         for label, url_name in items
     ]
+
+
+def _format_card(url_name):
+    return next(item for item in FORMAT_CARDS if item['url_name'] == url_name)
 
 
 def home(request):
@@ -100,12 +177,14 @@ def formats(request):
     ]
     return render(request, 'formats.html', {
         'formats': formats,
+        'faq': FORMATS_FAQ,
         'breadcrumbs': _breadcrumbs(('Главная', 'home'), ('Форматы', None)),
     })
 
 
 def online_work(request):
     return render(request, 'online_work.html', {
+        'format_card': _format_card('online_work'),
         'breadcrumbs': _breadcrumbs(
             ('Главная', 'home'),
             ('Форматы', 'formats'),
@@ -116,10 +195,11 @@ def online_work(request):
 
 def individual_work(request):
     return render(request, 'individual_work.html', {
+        'format_card': _format_card('individual_work'),
         'breadcrumbs': _breadcrumbs(
             ('Главная', 'home'),
             ('Форматы', 'formats'),
-            ('Индивидуальная работа', None),
+            ('Индивидуальная работа онлайн', None),
         ),
     })
 
@@ -171,6 +251,8 @@ def knowledge(request):
 
     return render(request, 'knowledge.html', {
         'articles': filtered_articles,
+        'books': BOOKS,
+        'research': RESEARCH,
         'categories': ARTICLE_CATEGORIES,
         'selected_category': category,
         'query': query,
@@ -178,6 +260,21 @@ def knowledge(request):
         'breadcrumbs': _breadcrumbs(
             ('Главная', 'home'),
             ('База знаний', None),
+        ),
+    })
+
+
+def book_detail(request, slug):
+    book = next((item for item in BOOKS if item['slug'] == slug), None)
+    if book is None:
+        raise Http404('Книга не найдена')
+
+    return render(request, 'book.html', {
+        'book': book,
+        'breadcrumbs': _breadcrumbs(
+            ('Главная', 'home'),
+            ('База знаний', 'knowledge'),
+            (book['title'], None),
         ),
     })
 
@@ -210,6 +307,7 @@ def article_detail(request, slug):
 
 def blog(request):
     return render(request, 'blog.html', {
+        'posts': BLOG_POSTS,
         'breadcrumbs': _breadcrumbs(('Главная', 'home'), ('Блог', None)),
     })
 
@@ -276,4 +374,10 @@ def contacts(request):
 def privacy(request):
     return render(request, 'privacy.html', {
         'breadcrumbs': _breadcrumbs(('Главная', 'home'), ('Обработка данных', None)),
+    })
+
+
+def pricing(request):
+    return render(request, 'pricing.html', {
+        'breadcrumbs': _breadcrumbs(('Главная', 'home'), ('Стоимость и условия', None)),
     })

@@ -48,7 +48,7 @@ def env_list(name, default):
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 IS_RUNSERVER = len(sys.argv) > 1 and sys.argv[1] == 'runserver'
-DEBUG = env_bool('DJANGO_DEBUG', IS_RUNSERVER)
+DEBUG = True if IS_RUNSERVER else env_bool('DJANGO_DEBUG', False)
 
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 if not SECRET_KEY and DEBUG:
@@ -62,7 +62,7 @@ CSRF_TRUSTED_ORIGINS = env_list('DJANGO_CSRF_TRUSTED_ORIGINS', [])
 
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
-SECURE_SSL_REDIRECT = env_bool('DJANGO_SECURE_SSL_REDIRECT', not DEBUG)
+SECURE_SSL_REDIRECT = False if IS_RUNSERVER else env_bool('DJANGO_SECURE_SSL_REDIRECT', not DEBUG)
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', '0'))

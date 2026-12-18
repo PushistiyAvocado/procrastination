@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}{{ article.title }} — База знаний{% endblock %}
 {% block description %}{{ article.excerpt }}{% endblock %}
@@ -8,11 +9,16 @@
     <header class="article-header">
       <div class="knowledge-meta">
         <span>{{ article.category }}</span>
-        <span>{{ article.reading_label }} чтения</span>
+        <span>{{ article.reading_minutes }} минут чтения</span>
       </div>
       <h1>{{ article.title }}</h1>
       <p class="page-lead">{{ article.excerpt }}</p>
     </header>
+    {% if article.hero_image %}
+      <figure class="article-hero">
+        <img src="{% static article.hero_image %}" alt="{{ article.hero_alt }}" width="1200" height="760">
+      </figure>
+    {% endif %}
     <div class="article-body">
       {% for section in article.sections %}
         <section class="article-section">
@@ -20,14 +26,30 @@
           {% for paragraph in section.paragraphs %}
             <p>{{ paragraph }}</p>
           {% endfor %}
+          {% if section.figure %}
+            <figure class="article-figure">
+              <img src="{% static section.figure.image %}" alt="{{ section.figure.alt }}" loading="lazy">
+              <figcaption>{{ section.figure.caption }}</figcaption>
+            </figure>
+          {% endif %}
           {% if section.bullets %}
             <ul class="check-list">
               {% for item in section.bullets %}<li>{{ item }}</li>{% endfor %}
             </ul>
           {% endif %}
+          {% if section.callout %}
+            <p class="article-callout">{{ section.callout }}</p>
+          {% endif %}
         </section>
       {% endfor %}
       <p class="notice">Материал носит информационный характер и не заменяет медицинскую или психотерапевтическую помощь.</p>
+      <div class="article-cta">
+        <div>
+          <h2>Попробовать на практике</h2>
+          <p>Если хочется начать, но одному сложно, можно прийти на совместную онлайн-встречу со своей задачей.</p>
+        </div>
+        <a class="button button-primary" href="{% url 'online_work' %}">Как это устроено</a>
+      </div>
     </div>
   </div>
 </article>
@@ -35,7 +57,6 @@
 <section class="section soft-section">
   <div class="container">
     <div class="section-heading">
-      <p class="eyebrow">Дальше по теме</p>
       <h2>Связанные материалы</h2>
     </div>
     <div class="knowledge-grid">

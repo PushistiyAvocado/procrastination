@@ -4,7 +4,7 @@ from django.db import models
 class SiteRequest(models.Model):
     class Service(models.TextChoices):
         ONLINE = 'online', 'Совместная работа онлайн'
-        INDIVIDUAL = 'individual', 'Индивидуальная работа'
+        INDIVIDUAL = 'individual', 'Индивидуальная работа онлайн'
         SEMINAR = 'seminar', 'Семинары'
         FIELD = 'field', 'Выездной специалист'
         GENERAL = 'general', 'Общий вопрос'

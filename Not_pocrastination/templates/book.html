@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ book.title }} — База знаний{% endblock %}
+{% block description %}Кратко о книге «{{ book.title }}» автора {{ book.author }}.{% endblock %}
+{% block content %}
+<article class="section book-detail-page">
+  <div class="container book-detail-container">
+    <a class="text-link book-back-link" href="{% url 'knowledge' %}">← Назад в базу знаний</a>
+    <div class="book-detail-layout">
+      {% if book.cover %}
+        <figure class="book-detail-cover">
+          <img src="{% static book.cover %}" alt="{{ book.cover_alt }}" width="420" height="634">
+        </figure>
+      {% endif %}
+      <div class="book-detail-copy">
+        <p class="eyebrow">Полезная литература</p>
+        <h1>{{ book.title }}</h1>
+        <p class="book-author">{{ book.author }}{% if book.original %} · {{ book.original }}{% endif %}</p>
+        <p class="book-detail-summary">{{ book.summary }}</p>
+        <p>Книга может стать отправной точкой для самостоятельного знакомства с темой. Выбирайте из неё только те идеи и упражнения, которые подходят вам сейчас.</p>
+        <a class="format-link book-source-link" href="{{ book.source_url }}" target="_blank" rel="noopener noreferrer">{{ book.source_label|default:"Источник об издании" }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</article>
+{% endblock %}

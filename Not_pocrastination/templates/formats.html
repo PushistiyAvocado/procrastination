@@ -2,30 +2,99 @@
 {% load static %}
 
 {% block title %}Форматы поддержки — Нет прокрастинации{% endblock %}
+{% block body_class %}format-page{% endblock %}
 {% block content %}
 <section class="page-hero">
   <div class="container page-hero-inner" data-reveal>
-    <p class="eyebrow">Действовать и учиться</p>
     <h1>Выберите подходящий формат</h1>
-    <p class="page-lead">Форматы отличаются уровнем поддержки. Ни один из них не требует быть продуктивным любой ценой.</p>
+    <p class="page-lead">Четыре способа начать. Выберите тот, что ближе сейчас.</p>
+    <div class="page-hero-actions">
+      <a class="button button-primary" href="{% url 'application' %}">Оставить заявку на подбор формата</a>
+    </div>
   </div>
 </section>
 <section class="section">
   <div class="container">
     <div class="formats-grid page-formats-grid">
       {% for format in formats %}
-        <article class="format-card{% if forloop.first %} format-featured{% endif %}" data-reveal>
+        <article class="format-card" data-reveal>
           {% if format.image %}
             <img class="format-image" src="{% static format.image %}" alt="">
           {% endif %}
-          <p class="format-label">Формат поддержки</p>
+          <p class="format-meta">{{ format.duration }} · {{ format.rhythm }} · {{ format.group }}</p>
+          {% if format.badge %}
+            <p class="format-badge format-badge-free">{{ format.badge }}</p>
+          {% endif %}
           <h2>{{ format.title }}</h2>
           <p>{{ format.description }}</p>
+          <ul class="format-includes">
+            {% for item in format.includes %}<li>{{ item }}</li>{% endfor %}
+          </ul>
           <a class="format-link" href="{{ format.url }}" aria-label="Подробнее: {{ format.title }}">Подробнее <span aria-hidden="true">→</span></a>
         </article>
       {% endfor %}
     </div>
-    <p class="notice">Расписание, стоимость и доступность уточняются отдельно. Пока они не опубликованы.</p>
+    <p class="notice">Расписание и стоимость пока не опубликованы. Заявка помогает обсудить условия и не подтверждает запись на конкретное время.</p>
+  </div>
+</section>
+
+<section class="section soft-section">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <h2>Как выбрать формат</h2>
+      <p>Не обязательно определять точно. Достаточно понять, чего сейчас не хватает больше всего.</p>
+    </div>
+    <div class="route-grid">
+      <article class="route-card" data-reveal>
+        <p class="route-situation">Не хватает внешнего ритма</p>
+        <h3>Совместная работа онлайн</h3>
+        <p>Общая комната, тихая работа и куратор, к которому можно обратиться.</p>
+      </article>
+      <article class="route-card" data-reveal>
+        <p class="route-situation">Нужно разобрать одну ситуацию</p>
+        <h3>Индивидуальная работа онлайн</h3>
+        <p>Один на один: проговорить задачу, выбрать приоритет и найти шаг.</p>
+      </article>
+      <article class="route-card" data-reveal>
+        <p class="route-situation">Хочется понять механизм</p>
+        <h3>Семинары и база знаний</h3>
+        <p>Короткая теория, упражнения и материалы, к которым можно вернуться.</p>
+      </article>
+      <article class="route-card" data-reveal>
+        <p class="route-situation">Поддержка нужна на месте</p>
+        <h3>Выездной специалист</h3>
+        <p>Помощь там, где вы обычно работаете, — с обсуждением условий заранее.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq-layout">
+    <div class="section-heading" data-reveal>
+      <h2>Частые вопросы</h2>
+      <p>Если чего-то не хватает, чтобы решиться, — это нормально. Вот что чаще всего спрашивают.</p>
+    </div>
+    <div class="faq-list" data-reveal>
+      {% for item in faq %}
+        <details class="faq-item">
+          <summary>{{ item.question }}</summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="join-panel" data-reveal>
+      <div>
+        <h2>Не знаете, что выбрать?</h2>
+        <p class="join-next-step">Оставьте заявку — обсудим ситуацию и подберём формат. Это ни к чему не обязывает.</p>
+      </div>
+      <a class="button button-dark" href="{% url 'application' %}">Оставить заявку</a>
+    </div>
   </div>
 </section>
 {% endblock %}

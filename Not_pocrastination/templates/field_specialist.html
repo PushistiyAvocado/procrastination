@@ -1,38 +1,98 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Выездной специалист — Нет прокрастинации{% endblock %}
+{% block body_class %}format-page{% endblock %}
 {% block content %}
 <section class="page-hero">
-  <div class="container page-hero-inner">
-    <p class="eyebrow">Индивидуальный формат</p>
-    <h1>Поддержка там, где вы занимаетесь своими делами.</h1>
-    <p class="page-lead">Выездной формат можно обсудить, если присутствие другого человека помогло бы начать или организовать работу.</p>
+  <div class="container page-hero-grid">
+    <div data-reveal>
+      <h1>Выездной специалист</h1>
+      <p class="page-lead">Поддержка там, где вы занимаетесь своими делами.</p>
+      <div class="page-hero-actions">
+        <a class="button button-primary" href="{% url 'application' %}?service=field">Оставить заявку</a>
+      </div>
+    </div>
+    <figure class="page-image" data-reveal>
+      <img src="{% static 'images/field-specialist.jpg' %}" alt="Специалист помогает разобраться с задачей на месте">
+    </figure>
   </div>
 </section>
+
 <section class="section">
   <div class="container two-column-content">
-    <div>
-      <p class="eyebrow">Границы формата</p>
+    <div data-reveal>
       <h2>Помочь организовать работу — не сделать её за вас.</h2>
     </div>
-    <div>
+    <div data-reveal>
+      <p>Выездной формат можно обсудить, если присутствие другого человека помогло бы начать или организовать работу.</p>
       <p>Это не медицинская услуга, не уборка и не выполнение бытовых поручений. Речь может идти о совместном планировании и поддержке в начале вашей задачи.</p>
-      <p class="notice">Территория обслуживания, доступность и стоимость пока не опубликованы. Заявка помогает обсудить запрос, но не гарантирует выезд.</p>
-      <a class="button button-primary" href="{% url 'application' %}?service=field">Оставить запрос</a>
+      <p class="notice">Территория обслуживания и доступность пока не опубликованы. Заявка помогает обсудить запрос, но не гарантирует выезд.</p>
     </div>
   </div>
 </section>
+
 <section class="section soft-section">
+  <div class="container two-column-content">
+    <div data-reveal>
+      <h2>Что делает специалист на месте</h2>
+    </div>
+    <ul class="check-list" data-reveal>
+      <li>Помогает разобраться, что именно мешает именно здесь, в этой обстановке.</li>
+      <li>Совместно планирует рабочее место и порядок действий.</li>
+      <li>Помогает сделать первый шаг — рядом, но без выполнения работы за вас.</li>
+      <li>Фиксирует договорённости на следующую неделю.</li>
+      <li class="is-muted">Не убирает, не выполняет бытовые поручения и не заменяет психолога.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
   <div class="container">
-    <div class="section-heading">
-      <p class="eyebrow">Что можно обсудить</p>
+    <div class="section-heading" data-reveal>
       <h2>Сначала — задача и подходящие условия</h2>
     </div>
-    <ol class="steps-grid">
-      <li><span>01</span><h3>Описать ситуацию</h3><p>Что вы хотите сделать и где обычно возникает затруднение.</p></li>
-      <li><span>02</span><h3>Уточнить формат</h3><p>Какое присутствие и поддержка были бы комфортны.</p></li>
-      <li><span>03</span><h3>Проверить возможность</h3><p>Обсудить территорию и условия до любых договорённостей.</p></li>
+    <ol class="timeline-grid" data-reveal>
+      <li>
+        <h3>Описать ситуацию</h3>
+        <p>Что вы хотите сделать и где обычно возникает затруднение.</p>
+      </li>
+      <li>
+        <h3>Уточнить формат</h3>
+        <p>Какое присутствие и поддержка были бы комфортны.</p>
+      </li>
+      <li>
+        <h3>Проверить возможность</h3>
+        <p>Обсудить территорию и условия до любых договорённостей.</p>
+      </li>
     </ol>
+  </div>
+</section>
+
+<section class="section format-cost-section">
+  <div class="container">
+    <div class="format-cost" data-reveal>
+      <p class="format-cost-label">Стоимость</p>
+      <p class="format-cost-value">Стоимость обсуждается отдельно.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section soft-section">
+  <div class="container faq-layout">
+    <div class="section-heading" data-reveal>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details class="faq-item">
+        <summary>Это медицинская или психологическая услуга?</summary>
+        <p>Нет. Это организационная поддержка. Мы не заменяем врача или психолога.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Где вы выезжаете?</summary>
+        <p>Территория обслуживания пока не опубликована. Оставьте запрос — обсудим возможность.</p>
+      </details>
+    </div>
   </div>
 </section>
 {% endblock %}

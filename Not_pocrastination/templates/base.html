@@ -6,21 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{% block description %}Практическая помощь в выполнении важных задач через совместную работу и поддержку куратора.{% endblock %}">
   <title>{% block title %}Нет прокрастинации{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'images/free-icon-hot-air-balloon-18499169.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
-<body id="top">
+<body id="top" class="{% block body_class %}{% endblock %}">
   {% block body %}
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="{% url 'home' %}" aria-label="Нет прокрастинации — на главную">
-        <span class="brand-mark" aria-hidden="true">
-          <span></span>
-        </span>
-        <span>Нет<br>прокрастинации</span>
+        <img src="{% static 'images/logo.svg' %}" alt="Нет прокрастинации" width="104" height="80">
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
@@ -31,26 +29,21 @@
 
       {% with current_page=request.resolver_match.url_name %}
         <nav class="main-nav" id="main-navigation" aria-label="Основная навигация">
-          <details class="nav-group{% if current_page == 'online_work' or current_page == 'individual_work' or current_page == 'field_specialist' %} is-current{% endif %}"{% if current_page == 'online_work' or current_page == 'individual_work' or current_page == 'field_specialist' %} open{% endif %}>
-            <summary>Действовать</summary>
+          <a href="{% url 'home' %}"{% if current_page == 'home' %} class="is-current" aria-current="page"{% endif %}>Главная</a>
+          <details class="nav-group{% if current_page == 'online_work' or current_page == 'individual_work' or current_page == 'field_specialist' or current_page == 'formats' %} is-current{% endif %}"{% if current_page == 'online_work' or current_page == 'individual_work' or current_page == 'field_specialist' or current_page == 'formats' %} open{% endif %}>
+            <summary>Форматы</summary>
             <div class="nav-dropdown">
+              <a href="{% url 'formats' %}"{% if current_page == 'formats' %} aria-current="page"{% endif %}>Все форматы</a>
               <a href="{% url 'online_work' %}"{% if current_page == 'online_work' %} aria-current="page"{% endif %}>Совместная работа онлайн</a>
-              <a href="{% url 'individual_work' %}"{% if current_page == 'individual_work' %} aria-current="page"{% endif %}>Индивидуальная работа</a>
+              <a href="{% url 'individual_work' %}"{% if current_page == 'individual_work' %} aria-current="page"{% endif %}>Индивидуальная работа онлайн</a>
               <a href="{% url 'field_specialist' %}"{% if current_page == 'field_specialist' %} aria-current="page"{% endif %}>Выездной специалист</a>
             </div>
           </details>
-          <a href="{% url 'formats' %}"{% if current_page == 'formats' %} class="is-current" aria-current="page"{% endif %}>Форматы</a>
-          <details class="nav-group{% if current_page == 'seminars' or current_page == 'knowledge' or current_page == 'article_detail' %} is-current{% endif %}"{% if current_page == 'seminars' or current_page == 'knowledge' or current_page == 'article_detail' %} open{% endif %}>
+          <details class="nav-group{% if current_page == 'seminars' or current_page == 'knowledge' or current_page == 'article_detail' or current_page == 'book_detail' %} is-current{% endif %}"{% if current_page == 'seminars' or current_page == 'knowledge' or current_page == 'article_detail' or current_page == 'book_detail' %} open{% endif %}>
             <summary>Учиться</summary>
             <div class="nav-dropdown">
               <a href="{% url 'seminars' %}"{% if current_page == 'seminars' %} aria-current="page"{% endif %}>Семинары</a>
-              <a href="{% url 'knowledge' %}"{% if current_page == 'knowledge' %} aria-current="page"{% elif current_page == 'article_detail' %} aria-current="location"{% endif %}>База знаний</a>
-            </div>
-          </details>
-          <details class="nav-group{% if current_page == 'blog' %} is-current{% endif %}"{% if current_page == 'blog' %} open{% endif %}>
-            <summary>Разбираться</summary>
-            <div class="nav-dropdown">
-              <a href="{% url 'blog' %}"{% if current_page == 'blog' %} aria-current="page"{% endif %}>Блог</a>
+              <a href="{% url 'knowledge' %}"{% if current_page == 'knowledge' %} aria-current="page"{% elif current_page == 'article_detail' or current_page == 'book_detail' %} aria-current="location"{% endif %}>База знаний</a>
             </div>
           </details>
           <a href="{% url 'about' %}"{% if current_page == 'about' %} class="is-current" aria-current="page"{% endif %}>О проекте</a>
@@ -91,15 +84,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="brand brand-footer" href="{% url 'home' %}">
-        <span class="brand-mark" aria-hidden="true"><span></span></span>
-        <span>Нет<br>прокрастинации</span>
+      <a class="brand brand-footer" href="{% url 'home' %}" aria-label="Нет прокрастинации — на главную">
+        <img src="{% static 'images/logo.svg' %}" alt="Нет прокрастинации" width="104" height="80">
       </a>
-      <p>Можно просто начать.</p>
+      <p><del> Идеально </del> Неидеально  - тоже считается</p>
       <nav aria-label="Дополнительная навигация">
         <a href="{% url 'formats' %}">Форматы</a>
+        <a href="{% url 'pricing' %}">Стоимость и условия</a>
         <a href="{% url 'knowledge' %}">База знаний</a>
-        <a href="{% url 'blog' %}">Блог</a>
         <a href="{% url 'about' %}">О проекте</a>
         <a href="{% url 'contacts' %}">Контакты</a>
         <a href="{% url 'privacy' %}">Обработка данных</a>

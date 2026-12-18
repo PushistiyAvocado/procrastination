@@ -11,7 +11,7 @@ if (-not (Test-Path $config)) {
     throw 'cloudflared\config.yml is missing. Copy config.yml.example, then set the Tunnel UUID and credentials-file path.'
 }
 
-& $cloudflared.Source tunnel --config $config run procrastination-site
+& $cloudflared.Source tunnel --protocol http2 --config $config run procrastination-site
 if ($LASTEXITCODE -ne 0) {
     throw 'Cloudflare Tunnel stopped with an error.'
 }

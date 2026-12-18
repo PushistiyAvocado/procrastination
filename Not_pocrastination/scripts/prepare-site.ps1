@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $projectRoot
 
-$python = Join-Path $projectRoot '.venv\Scripts\python.exe'
+$python = Join-Path $projectRoot '.venv-deploy\Scripts\python.exe'
 if (-not (Test-Path $python)) {
     throw 'The project virtual environment is missing. Create .venv and install requirements.txt first.'
 }
